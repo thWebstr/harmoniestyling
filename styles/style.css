@@ -1,0 +1,206 @@
+:root {
+  --plum-deep: #2B1222;
+  --plum-dark: #1D0B17;
+  --plum-mid: #3D1A30;
+  --rosegold-pale: #F4DFD0;
+  --rosegold-light: #E5B99B;
+  --rosegold-mid: #D4A387;
+  --rosegold-deep: #B88367;
+  --linen-bg: #F9F6F2;
+  --linen-soft: #FCFBF9;
+}
+
+body {
+  background-color: var(--linen-bg);
+  color: var(--plum-deep);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scroll-Responsive Header */
+.site-header {
+  background: rgba(29, 11, 23, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(229, 185, 155, 0.14);
+  transition: background-color 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease, padding 0.4s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(29, 11, 23, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(229, 185, 155, 0.28);
+  box-shadow: 0 10px 30px -10px rgba(29, 11, 23, 0.45);
+}
+
+.site-header .header-inner {
+  height: 5.5rem;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header.is-scrolled .header-inner {
+  height: 4.5rem;
+}
+
+/* Ken Burns Motion Picture Animation */
+@keyframes kenBurnsZoomPan {
+  0% {
+    transform: scale(1.0) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(1%, -1.8%, 0);
+  }
+}
+
+.ken-burns-slide {
+  animation: kenBurnsZoomPan 20s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: opacity 1.8s ease-in-out;
+}
+
+/* Sunbeam diagonal glow layers */
+.sunbeam-overlay {
+  background: linear-gradient(
+    132deg,
+    rgba(229, 185, 155, 0.2) 0%,
+    rgba(229, 185, 155, 0.06) 32%,
+    rgba(43, 18, 34, 0) 62%,
+    rgba(212, 163, 135, 0.12) 100%
+  );
+}
+
+/* Architectural Asymmetric Corner Radius & One-Side Accent Borders */
+.arch-card {
+  position: relative;
+  border-radius: 2.25rem 0.35rem 2.25rem 0.35rem;
+  border: 1px solid rgba(212, 163, 135, 0.28);
+  border-left: 3px solid rgba(212, 163, 135, 0.72);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s ease,
+              border-color 0.45s ease;
+}
+
+.arch-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 163, 135, 0.55);
+  border-left-color: #E5B99B;
+  box-shadow: 0 20px 44px -16px rgba(43, 18, 34, 0.14);
+}
+
+.arch-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem 0.25rem 1.15rem 0.25rem;
+  border: 1px solid rgba(229, 185, 155, 0.5);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background-color 0.35s ease;
+}
+
+.arch-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 223, 208, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.75s ease;
+}
+
+.arch-btn:hover::after {
+  left: 145%;
+}
+
+.arch-btn:hover {
+  border-color: rgba(244, 223, 208, 0.85);
+}
+
+/* Subtle Slow Slide-In Animations on Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Ripple light wave when clicking a corner leaf */
+@keyframes lightRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.sun-ripple {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(244, 223, 208, 0.55) 0%,
+    rgba(229, 185, 155, 0.18) 45%,
+    rgba(229, 185, 155, 0) 72%
+  );
+  z-index: 35;
+  animation: lightRipple 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.glass-plum {
+  background: rgba(43, 18, 34, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Metallic Rose-Gold Gradient Text */
+.text-rosegold-gradient {
+  background: linear-gradient(135deg, #F4DFD0 0%, #E5B99B 48%, #C48E70 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Portfolio Filter & Card Transitions */
+.project-card.is-hidden {
+  display: none;
+}
+
+/* Lightbox Modal */
+#project-modal {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#project-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
