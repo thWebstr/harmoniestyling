@@ -2,26 +2,21 @@
   'use strict';
 
   /* -------------------------------------------------------------------
-   * A. BOTANICAL SUNBEAM PRELOADER SEQUENCE
+   * A. SCROLL-RESPONSIVE HEADER
    * ------------------------------------------------------------------- */
-  const preloader = document.getElementById('preloader');
-  const preloaderBar = document.getElementById('preloader-bar');
+  const siteHeader = document.getElementById('site-header');
 
-  function runPreloader() {
-    if (!preloader || !preloaderBar) return;
-    preloader.classList.remove('loaded');
-    preloaderBar.style.width = '0%';
-
-    requestAnimationFrame(() => {
-      setTimeout(() => { preloaderBar.style.width = '45%'; }, 120);
-      setTimeout(() => { preloaderBar.style.width = '82%'; }, 550);
-      setTimeout(() => { preloaderBar.style.width = '100%'; }, 1050);
-      setTimeout(() => {
-        preloader.classList.add('loaded');
-        spawnLeafBurst(window.innerWidth * 0.14, window.innerHeight * 0.18, 3);
-      }, 1400);
-    });
+  function updateHeaderOnScroll() {
+    if (!siteHeader) return;
+    if (window.scrollY > 40) {
+      siteHeader.classList.add('is-scrolled');
+    } else {
+      siteHeader.classList.remove('is-scrolled');
+    }
   }
+
+  window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+  updateHeaderOnScroll();
 
   /* -------------------------------------------------------------------
    * B. RESPONSIVE MOBILE HEADER MENU
@@ -56,7 +51,29 @@
   });
 
   /* -------------------------------------------------------------------
-   * C. FULL-BLEED KEN BURNS SLIDESHOW CROSSFADE
+   * C. SUBTLE SLIDE-IN ANIMATIONS ON SCROLL
+   * ------------------------------------------------------------------- */
+  const revealItems = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* -------------------------------------------------------------------
+   * D. FULL-BLEED KEN BURNS SLIDESHOW CROSSFADE
    * ------------------------------------------------------------------- */
   const heroSlides = document.querySelectorAll('.hero-slide');
   let activeSlide = 0;
@@ -72,7 +89,7 @@
   }
 
   /* -------------------------------------------------------------------
-   * D. PORTFOLIO CATEGORY FILTER & LIGHTBOX MODAL
+   * E. PORTFOLIO CATEGORY FILTER & LIGHTBOX MODAL
    * ------------------------------------------------------------------- */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
@@ -135,7 +152,7 @@
   });
 
   /* -------------------------------------------------------------------
-   * E. CONTACT FORM HANDLER
+   * F. CONTACT FORM HANDLER
    * ------------------------------------------------------------------- */
   const contactForm = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
@@ -158,7 +175,7 @@
   }
 
   /* -------------------------------------------------------------------
-   * F. INTERACTIVE CORNER FOLIAGE + DRIFTING ROSE-GOLD LEAVES
+   * G. INTERACTIVE CORNER FOLIAGE + DRIFTING ROSE-GOLD LEAVES
    * ------------------------------------------------------------------- */
   const canvas = document.getElementById('leaf-canvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
@@ -349,7 +366,6 @@
   }
 
   window.addEventListener('load', () => {
-    runPreloader();
     requestAnimationFrame(animate);
   });
 })();
