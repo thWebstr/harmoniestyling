@@ -446,20 +446,39 @@ body {
  * RESPONSIVE MEDIA QUERIES FOR ALL DEVICE WIDTHS
  * =================================================================== */
 
-/* Extra-Small Phones (< 480px) */
+/* Mobile Viewport Layout Reduction (-15% scale for 360px–639px devices like Tecno Pop 7 Pro) */
+@media (max-width: 639px) {
+  html {
+    font-size: 13.6px; /* 85% of 16px: reduces all rem-based layout, spacing, and typography by 15% */
+  }
+
+  body {
+    font-weight: 300;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 400;
+  }
+}
+
+/* Extra-Small Phones (< 480px, e.g. Tecno Pop 7 Pro 360px CSS width) */
 @media (max-width: 479px) {
   .site-header .header-inner {
-    min-height: 5.5rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    min-height: 4.75rem;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .site-header.is-scrolled .header-inner {
+    min-height: 4.25rem;
   }
 
   .arch-card {
-    border-radius: 1.5rem 0.25rem 1.5rem 0.25rem;
+    border-radius: 1.4rem 0.25rem 1.4rem 0.25rem;
   }
 
   #branch-br {
-    width: 9.5rem;
+    width: 8.5rem;
     right: -1.5rem;
     bottom: -1.5rem;
   }
