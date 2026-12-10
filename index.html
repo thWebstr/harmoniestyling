@@ -74,12 +74,12 @@
   <!-- ===================================================================== -->
   <!-- 2. SCROLL-RESPONSIVE HEADER (Deep Plum, Gold Stacked Logo, Wide Nav)  -->
   <!-- ===================================================================== -->
-  <header id="site-header" class="site-header fixed top-0 inset-x-0 z-40">
+  <header id="site-header" class="site-header header-preload fixed top-0 inset-x-0 z-40">
     <div class="header-inner max-w-[88rem] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-6">
-      <!-- Stacked Gold Logo: Icons on top, Brand text directly below -->
-      <a href="#" class="group flex flex-col items-center shrink-0 focus:outline-none" aria-label="Harmoniestyling Home">
-        <div class="flex items-center gap-2.5">
-          <svg class="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stacked Gold Logo: Icons on top, Brand text directly below with breathing room -->
+      <a href="#" class="group flex flex-col items-center shrink-0 py-1.5 focus:outline-none" aria-label="Harmoniestyling Home">
+        <div class="flex items-center gap-3">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-1000 group-hover:scale-105" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="logoGold" x1="10" y1="14" x2="62" y2="58" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#F7E4D4"/>
@@ -97,20 +97,20 @@
           <span class="w-[1px] h-6 sm:h-7 bg-gradient-to-b from-transparent via-rosegold-300 to-transparent"></span>
           <span class="font-serif text-2xl sm:text-[1.7rem] font-medium text-rosegold-gradient leading-none select-none">H</span>
         </div>
-        <span class="font-serif text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-rosegold-200 leading-none mt-1">
+        <span class="font-serif text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-rosegold-200 leading-none mt-2">
           Harmoniestyling
         </span>
-        <span class="text-[7px] sm:text-[8px] tracking-[0.34em] uppercase text-rosegold-300/80 font-light leading-none mt-0.5">
+        <span class="text-[7px] sm:text-[8px] tracking-[0.34em] uppercase text-rosegold-300/80 font-light leading-none mt-1.5">
           Gemaakt voor jou
         </span>
       </a>
 
       <!-- Widened Desktop Navigation Box -->
       <nav class="hidden lg:flex items-center justify-center gap-12 xl:gap-16 px-10 py-2.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-rosegold-300/20 bg-plum-950/35 text-sm font-normal tracking-wide text-rosegold-200/90">
-        <a href="#visie" class="hover:text-white transition-colors whitespace-nowrap">Over Nathalie</a>
-        <a href="#diensten" class="hover:text-white transition-colors whitespace-nowrap">Diensten</a>
-        <a href="#portfolio" class="hover:text-white transition-colors whitespace-nowrap">Projecten</a>
-        <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap">Contact</a>
+        <a href="#visie" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Over Nathalie</a>
+        <a href="#diensten" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Diensten</a>
+        <a href="#portfolio" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Projecten</a>
+        <a href="#contact" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Contact</a>
       </nav>
 
       <!-- Desktop CTA & Mobile Menu Toggle -->
@@ -129,20 +129,50 @@
         </button>
       </div>
     </div>
-
-    <!-- Responsive Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-plum-950/95 backdrop-blur-md border-t border-rosegold-300/20 px-6 py-6 space-y-4">
-      <nav class="flex flex-col space-y-3 text-base font-normal text-rosegold-200">
-        <a href="#visie" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Over Nathalie</a>
-        <a href="#diensten" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Diensten</a>
-        <a href="#portfolio" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Projecten</a>
-        <a href="#contact" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Contact</a>
-      </nav>
-      <a href="#contact" class="mobile-nav-link arch-btn w-full inline-flex items-center justify-center px-6 py-3 text-sm font-medium bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950">
-        Afspraak plannen
-      </a>
-    </div>
   </header>
+
+  <!-- Full-Screen Responsive Mobile Navigation Overlay -->
+  <div id="mobile-menu" class="mobile-fullscreen-menu lg:hidden flex flex-col justify-between px-6 sm:px-10 py-8" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <a href="#" class="mobile-nav-link flex flex-col items-center py-1 focus:outline-none" aria-label="Harmoniestyling Home">
+        <div class="flex items-center gap-3">
+          <svg class="w-7 h-7" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="16" width="6" height="12" rx="1" fill="#E5B99B"/>
+            <path d="M12 34L36 14L60 34" stroke="#E5B99B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 30V56H53V30" stroke="#E5B99B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="38" r="2.2" stroke="#E5B99B" stroke-width="2"/>
+            <circle cx="42" cy="38" r="2.2" stroke="#E5B99B" stroke-width="2"/>
+            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="#E5B99B" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span class="w-[1px] h-6 bg-gradient-to-b from-transparent via-rosegold-300 to-transparent"></span>
+          <span class="font-serif text-2xl font-medium text-rosegold-gradient leading-none">H</span>
+        </div>
+        <span class="font-serif text-[10px] tracking-[0.28em] uppercase text-rosegold-200 leading-none mt-2">Harmoniestyling</span>
+      </a>
+
+      <button id="mobile-menu-close" type="button" class="p-3 rounded-tl-xl rounded-br-xl border border-rosegold-300/35 text-rosegold-200 hover:bg-plum-800/70 transition-colors duration-500" aria-label="Menu sluiten">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col items-center justify-center space-y-6 text-center my-auto">
+      <a href="#visie" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Over Nathalie</a>
+      <a href="#diensten" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Diensten</a>
+      <a href="#portfolio" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Projecten</a>
+      <a href="#contact" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Contact</a>
+      <div class="mobile-nav-item pt-4">
+        <a href="#contact" class="mobile-nav-link arch-btn inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 shadow-lg">
+          Afspraak plannen
+        </a>
+      </div>
+    </nav>
+
+    <div class="text-center text-xs text-rosegold-300/60 tracking-wider">
+      Koningsbosch, Nederland • info@harmoniestyling.nl
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- 3. FULL-BLEED KEN BURNS HERO SECTION (Bottom-Left Text & CTA)         -->
@@ -172,25 +202,32 @@
       <div class="absolute inset-0 bg-gradient-to-t from-plum-950/90 via-plum-950/35 to-plum-950/45 pointer-events-none"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-plum-950/75 via-plum-950/25 to-transparent pointer-events-none"></div>
 
-      <!-- Bottom-Left Restyled Hero Text & CTA -->
-      <div class="relative z-10 max-w-[88rem] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-14 sm:pb-20 pt-32">
-        <div class="max-w-xl border-l-2 border-rosegold-300/80 pl-5 sm:pl-8 space-y-5">
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-linen-50 font-normal">
-            Rust, overzicht en <span class="italic text-rosegold-300">harmonie</span> in jouw eigen thuis.
-          </h1>
-          <p class="text-sm sm:text-base text-rosegold-200/85 font-light max-w-md leading-relaxed">
-            Interieur-, kleur- &amp; verlichtingsadvies én opruimcoaching op maat in Nederland.
-          </p>
-          <div class="pt-1 flex flex-wrap items-center gap-3.5">
-            <a href="#portfolio" class="arch-btn inline-flex items-center gap-3 px-7 py-3.5 bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 text-sm font-medium shadow-lg hover:brightness-105">
-              <span>Bekijk projecten</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="#contact" class="arch-btn inline-flex items-center justify-center px-6 py-3.5 bg-plum-950/50 backdrop-blur-md text-rosegold-200 text-sm font-normal hover:bg-plum-900/75">
-              Kennismaken
-            </a>
+      <!-- Bottom-Left Restyled Hero Text & CTA (Slides Out From Behind Left Border) -->
+      <div id="hero-content" class="relative z-10 max-w-[88rem] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-14 sm:pb-20 pt-32">
+        <div class="hero-border-box max-w-xl pl-5 sm:pl-8 space-y-5">
+          <span class="hero-border-line" aria-hidden="true"></span>
+          <div class="hero-mask">
+            <h1 class="hero-slide-out hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-linen-50 font-normal">
+              Rust, overzicht en <span class="italic text-rosegold-300">harmonie</span> in jouw eigen thuis.
+            </h1>
+          </div>
+          <div class="hero-mask">
+            <p class="hero-slide-out hero-delay-2 text-sm sm:text-base text-rosegold-200/85 font-light max-w-md leading-relaxed">
+              Interieur-, kleur- &amp; verlichtingsadvies én opruimcoaching op maat in Nederland.
+            </p>
+          </div>
+          <div class="hero-mask pt-1">
+            <div class="hero-slide-out hero-delay-3 flex flex-wrap items-center gap-3.5">
+              <a href="#portfolio" class="arch-btn inline-flex items-center gap-3 px-7 py-3.5 bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 text-sm font-medium shadow-lg hover:brightness-105">
+                <span>Bekijk projecten</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#contact" class="arch-btn inline-flex items-center justify-center px-6 py-3.5 bg-plum-950/50 backdrop-blur-md text-rosegold-200 text-sm font-normal hover:bg-plum-900/75">
+                Kennismaken
+              </a>
+            </div>
           </div>
         </div>
       </div>

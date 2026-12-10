@@ -2,48 +2,93 @@
   'use strict';
 
   /* -------------------------------------------------------------------
-   * A. SCROLL-RESPONSIVE HEADER
+   * A. ON-LOAD HERO & HEADER ENTRANCE ANIMATIONS
    * ------------------------------------------------------------------- */
   const siteHeader = document.getElementById('site-header');
+  const heroContent = document.getElementById('hero-content');
+
+  function triggerLoadAnimations() {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        if (siteHeader) siteHeader.classList.remove('header-preload');
+        if (heroContent) heroContent.classList.add('hero-loaded');
+      }, 90);
+    });
+  }
+
+  /* -------------------------------------------------------------------
+   * B. SCROLL-RESPONSIVE HEADER (Slides up on scroll down, down on scroll up)
+   * ------------------------------------------------------------------- */
+  let lastScrollY = window.scrollY;
 
   function updateHeaderOnScroll() {
     if (!siteHeader) return;
-    if (window.scrollY > 40) {
+    const currentY = window.scrollY;
+
+    if (currentY > 40) {
       siteHeader.classList.add('is-scrolled');
     } else {
       siteHeader.classList.remove('is-scrolled');
     }
+
+    // Slide up out of view when scrolling down, slide down when scrolling up
+    if (currentY <= 60) {
+      siteHeader.classList.remove('header-hidden');
+    } else if (currentY > lastScrollY + 6 && currentY > 100) {
+      siteHeader.classList.add('header-hidden');
+    } else if (currentY < lastScrollY - 6) {
+      siteHeader.classList.remove('header-hidden');
+    }
+
+    lastScrollY = currentY;
   }
 
   window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
   updateHeaderOnScroll();
 
   /* -------------------------------------------------------------------
-   * B. RESPONSIVE MOBILE HEADER MENU
+   * C. FULL-SCREEN RESPONSIVE MOBILE HEADER MENU
    * ------------------------------------------------------------------- */
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenuClose = document.getElementById('mobile-menu-close');
   const mobileMenu = document.getElementById('mobile-menu');
   const menuIconOpen = document.getElementById('menu-icon-open');
   const menuIconClose = document.getElementById('menu-icon-close');
 
   function toggleMobileMenu(forceClose = false) {
     if (!mobileMenu || !mobileMenuBtn) return;
-    const isHidden = forceClose ? false : mobileMenu.classList.contains('hidden');
-    if (isHidden) {
-      mobileMenu.classList.remove('hidden');
+    const isOpen = mobileMenu.classList.contains('is-open');
+    const shouldOpen = forceClose ? false : !isOpen;
+
+    if (shouldOpen) {
+      mobileMenu.classList.add('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
       mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
       if (menuIconOpen) menuIconOpen.classList.add('hidden');
       if (menuIconClose) menuIconClose.classList.remove('hidden');
     } else {
-      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
       mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
       if (menuIconOpen) menuIconOpen.classList.remove('hidden');
       if (menuIconClose) menuIconClose.classList.add('hidden');
     }
   }
 
   if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileMenu(false);
+    });
+  }
+
+  if (mobileMenuClose) {
+    mobileMenuClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileMenu(true);
+    });
   }
 
   document.querySelectorAll('.mobile-nav-link').forEach((link) => {
@@ -148,7 +193,10 @@
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeProjectModal();
+    if (e.key === 'Escape') {
+      closeProjectModal();
+      toggleMobileMenu(true);
+    }
   });
 
   /* -------------------------------------------------------------------
@@ -208,7 +256,7 @@
 
   const branchState = { br: { angle: 0, vel: 0 } };
   const leaves = [];
-  const MAX_LEAVES = 24;
+  const MAX_LEAVES = 42;
 
   const leafColors = [
     { main: '#E5B99B', edge: '#F7E4D4', vein: '#B88367' },
@@ -224,13 +272,13 @@
     return {
       x: x,
       y: y,
-      vx: burst ? (Math.random() - 0.35) * 2.4 : 0.25 + Math.random() * 0.5,
-      vy: burst ? 0.8 + Math.random() * 1.4 : 0.65 + Math.random() * 0.75,
-      size: 11 + Math.random() * 8,
+      vx: burst ? (Math.random() - 0.5) * 1.9 : 0.18 + Math.random() * 0.35,
+      vy: burst ? 0.5 + Math.random() * 0.9 : 0.45 + Math.random() * 0.55,
+      size: 10 + Math.random() * 8,
       rotation: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.035,
+      rotSpeed: (Math.random() - 0.5) * 0.02,
       flutterPhase: Math.random() * Math.PI * 2,
-      flutterSpeed: 0.03 + Math.random() * 0.025,
+      flutterSpeed: 0.018 + Math.random() * 0.016,
       opacity: 0,
       targetOpacity: 0.72 + Math.random() * 0.2,
       palette: palette
@@ -239,8 +287,8 @@
 
   function spawnLeafBurst(x, y, count = 5) {
     for (let i = 0; i < count; i++) {
-      const offsetX = x + (Math.random() - 0.5) * 70;
-      const offsetY = y + (Math.random() - 0.5) * 50;
+      const offsetX = x + (Math.random() - 0.5) * 56;
+      const offsetY = y + (Math.random() - 0.5) * 42;
       leaves.push(createLeaf(offsetX, offsetY, true));
     }
   }
@@ -251,17 +299,41 @@
     ripple.style.left = x + 'px';
     ripple.style.top = y + 'px';
     document.body.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 1450);
+    setTimeout(() => ripple.remove(), 2150);
   }
+
+  // Spawn drifting rose-gold leaves wherever the user clicks on the page
+  document.addEventListener('click', (e) => {
+    const cx = e.clientX;
+    const cy = e.clientY;
+    if (typeof cx !== 'number' || typeof cy !== 'number') return;
+    triggerSunRipple(cx, cy);
+    spawnLeafBurst(cx, cy, 5);
+  });
+
+  // Gentle single-leaf drift when hovering over interactive cards or buttons (throttled)
+  let lastHoverLeaf = 0;
+  document.querySelectorAll('.arch-btn, .project-card').forEach((el) => {
+    el.addEventListener('mouseenter', (e) => {
+      const now = performance.now();
+      if (now - lastHoverLeaf < 750) return;
+      lastHoverLeaf = now;
+      const rect = el.getBoundingClientRect();
+      const hx = e.clientX || rect.left + rect.width * 0.5;
+      const hy = e.clientY || rect.top + rect.height * 0.35;
+      spawnLeafBurst(hx, hy, 2);
+    });
+  });
 
   if (branchBR) {
     branchBR.addEventListener('click', (e) => {
+      e.stopPropagation();
       const rect = branchBR.getBoundingClientRect();
       const cx = e.clientX || rect.left + rect.width * 0.5;
       const cy = e.clientY || rect.top + rect.height * 0.5;
-      branchState.br.vel -= 0.045;
+      branchState.br.vel -= 0.035;
       triggerSunRipple(cx, cy);
-      spawnLeafBurst(cx, cy, 6);
+      spawnLeafBurst(cx, cy, 7);
     });
   }
 
@@ -365,7 +437,10 @@
     requestAnimationFrame(animate);
   }
 
+  window.addEventListener('DOMContentLoaded', triggerLoadAnimations);
+
   window.addEventListener('load', () => {
+    triggerLoadAnimations();
     requestAnimationFrame(animate);
   });
 })();
