@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Afspraak plannen | Harmoniestyling</title>
+  <meta name="description" content="Afspraak plannen bij Harmoniestyling in Koningsbosch, Nederland. Interieurstyling &amp; opruimcoaching." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            timber: { 950: '#2D2621', 900: '#3E3232', 800: '#5A4949', 700: '#745D5D' },
+            moss: { 800: '#3F4B34', 700: '#4F5D41', 500: '#6E7855', 300: '#98A47B' },
+            oak: { 200: '#EAE1D5', 300: '#D6BEA0', 400: '#B8936D', 500: '#9A744F' },
+            dune: { 50: '#FCFBF8', 100: '#F7F3ED', 200: '#EFE8DF', 300: '#E2D6C7' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./styles/style.css" />
+</head>
+<body class="antialiased selection:bg-oak-300/40 selection:text-timber-900">
+
+  <div id="botanical-stage" class="fixed inset-0 pointer-events-none z-30 overflow-hidden" aria-hidden="true">
+    <canvas id="leaf-canvas" class="w-full h-full block"></canvas>
+    <div id="branch-tl" class="side-stalk fixed top-20 -left-5 w-32 sm:w-44 md:w-52 pointer-events-auto cursor-pointer select-none origin-top-left" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M-8 12 C 48 36, 78 96, 132 126 C 172 148, 206 132, 218 106" stroke="#6E7855" stroke-width="2" stroke-linecap="round"/>
+        <path d="M44 44 C 74 28, 102 36, 112 52 C 88 58, 62 56, 44 44 Z" fill="#98A47B" opacity="0.88"/>
+      </svg>
+    </div>
+    <div id="branch-br" class="side-stalk fixed -bottom-8 -right-8 w-44 sm:w-60 md:w-[260px] pointer-events-auto cursor-pointer select-none origin-bottom-right" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 380 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M395 352 C 308 286, 220 214, 118 122" stroke="#6E7855" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M326 298 C 276 310, 238 294, 224 272 C 256 264, 298 274, 326 298 Z" fill="#98A47B" opacity="0.9"/>
+      </svg>
+    </div>
+  </div>
+
+  <header id="site-header" class="site-header header-preload fixed top-0 inset-x-0 z-40">
+    <div class="header-inner max-w-[88rem] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-6">
+      <a href="./index.html" class="group flex flex-col items-center shrink-0 py-1.5 focus:outline-none" aria-label="Harmoniestyling Home">
+        <div class="flex items-center gap-3">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-1000 group-hover:scale-105" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="16" width="6" height="12" rx="1" fill="#D6BEA0"/>
+            <path d="M12 34L36 14L60 34" stroke="#D6BEA0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 30V56H53V30" stroke="#D6BEA0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="38" r="2.2" stroke="#D6BEA0" stroke-width="2"/>
+            <circle cx="42" cy="38" r="2.2" stroke="#D6BEA0" stroke-width="2"/>
+            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="#D6BEA0" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <span class="w-[1px] h-6 sm:h-7 bg-gradient-to-b from-transparent via-oak-300 to-transparent"></span>
+          <span class="font-serif text-2xl sm:text-[1.7rem] font-medium text-oak-gradient leading-none select-none">H</span>
+        </div>
+        <span class="font-serif text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-dune-100 leading-none mt-2">Harmoniestyling</span>
+        <span class="text-[7px] sm:text-[8px] tracking-[0.34em] uppercase text-oak-300/85 font-light leading-none mt-1.5">Gemaakt voor jou</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center justify-center gap-9 xl:gap-12 px-10 py-2.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-oak-300/25 bg-timber-950/35 text-sm font-normal tracking-wide text-dune-100/95">
+        <a href="./over-mijzelf.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Over Nathalie</a>
+        <a href="./interieuradvies.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Interieuradvies</a>
+        <a href="./opruimcoaching.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Opruimcoaching</a>
+        <a href="./projecten.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Projecten</a>
+        <a href="./contact.html" class="text-white font-medium whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#contact-form" class="arch-btn hidden sm:inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-medium bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 hover:brightness-105 shadow-sm">
+          <span>Afspraak plannen</span>
+          <svg class="btn-sprig w-4 h-4 text-moss-800/80" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.8"/>
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-tl-xl rounded-br-xl border border-oak-300/40 text-dune-100 hover:bg-timber-800/70 transition-colors" aria-label="Menu openen" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-fullscreen-menu lg:hidden flex flex-col justify-between px-6 sm:px-10 py-8" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <a href="./index.html" class="mobile-nav-link flex flex-col items-center py-1"><span class="font-serif text-2xl text-oak-gradient">H</span><span class="font-serif text-[10px] tracking-[0.28em] uppercase text-dune-100 mt-1">Harmoniestyling</span></a>
+      <button id="mobile-menu-close" type="button" class="p-3 rounded-tl-xl rounded-br-xl border border-oak-300/40 text-dune-100" aria-label="Menu sluiten">×</button>
+    </div>
+    <nav class="flex flex-col items-center justify-center space-y-5 text-center my-auto">
+      <a href="./over-mijzelf.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl text-dune-100">Over Nathalie</a>
+      <a href="./interieuradvies.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl text-dune-100">Interieuradvies</a>
+      <a href="./opruimcoaching.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl text-dune-100">Opruimcoaching</a>
+      <a href="./projecten.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl text-dune-100">Projecten</a>
+      <a href="./contact.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl text-white">Contact</a>
+    </nav>
+    <div class="text-center text-xs text-oak-300/75">Koningsbosch, Nederland • info@harmoniestyling.nl</div>
+  </div>
+
+  <main>
+    <section class="relative pt-36 pb-16 sm:pt-44 sm:pb-24 px-6 sm:px-10 lg:px-14 bg-timber-950 text-dune-50 overflow-hidden">
+      <img src="./images/image-high-wrlkis.png" alt="Werkplek en iPad ontwerpen Harmoniestyling" class="ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-t from-timber-950 via-timber-950/60 to-timber-950/75"></div>
+      <div id="hero-content" class="relative z-10 max-w-7xl mx-auto">
+        <div class="hero-border-box max-w-2xl pl-6 sm:pl-8 space-y-4">
+          <span class="hero-border-line" aria-hidden="true"></span>
+          <div class="hero-mask">
+            <h1 class="hero-slide-out hero-delay-1 font-serif text-4xl sm:text-6xl font-normal leading-tight">
+              Afspraak plannen bij <span class="italic text-oak-300">Harmoniestyling</span>.
+            </h1>
+          </div>
+          <div class="hero-mask">
+            <p class="hero-slide-out hero-delay-2 text-base sm:text-lg text-dune-100/90 font-light">
+              Persoonlijk en afgestemd op jouw wensen en budget.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14 bg-dune-50">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 space-y-6 reveal relative">
+          <svg class="botanical-wreath-bg w-72 h-72 opacity-20" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="140" cy="140" r="102" stroke="#6E7855" stroke-width="1.3" stroke-dasharray="5 7"/>
+            <ellipse cx="86" cy="64" rx="7" ry="13" transform="rotate(42 86 64)" fill="#98A47B"/>
+            <ellipse cx="194" cy="216" rx="7" ry="13" transform="rotate(42 194 216)" fill="#B8936D"/>
+          </svg>
+          <h2 class="relative z-10 font-serif text-3xl sm:text-4xl text-timber-900">Wat maakt harmoniestyling.nl uniek?</h2>
+          <p class="relative z-10 text-base text-timber-900/75 font-light leading-relaxed">
+            Harmoniestyling combineert interieurstyling met praktische hulp bij opruimen, ordenen en organiseren. Zo help ik je bij het creëren van een sfeervol interieur én bij het aanbrengen van rust, overzicht en structuur in huis. Altijd persoonlijk en afgestemd op jouw wensen en budget.
+          </p>
+
+          <div class="arch-card p-6 bg-dune-100 space-y-3 text-sm max-w-md">
+            <div class="flex items-center justify-between py-2 border-b border-oak-400/20">
+              <span class="text-timber-700">E-mail</span>
+              <a href="mailto:info@harmoniestyling.nl" class="text-timber-900 font-medium hover:text-moss-700">info@harmoniestyling.nl</a>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-oak-400/20">
+              <span class="text-timber-700">Telefoonnummer</span>
+              <a href="tel:+31644435579" class="text-timber-900 font-medium hover:text-moss-700">+31(0) 644435579</a>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="text-timber-700">Plaats</span>
+              <span class="text-timber-900 font-medium">Koningsbosch, Nederland</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="arch-card overflow-hidden aspect-[4/3]"><img src="./images/image-high-wrlkis.png" alt="Tekenen op de iPad" class="w-full h-full object-cover" /></div>
+            <div class="arch-card overflow-hidden aspect-[4/3]"><img src="./images/image-high-hg7bnz.png" alt="Ontwerpen op tablet" class="w-full h-full object-cover" /></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-timber-900 text-dune-100 arch-card reveal reveal-delay-1 p-7 sm:p-9 overflow-hidden">
+          <svg class="card-stalk absolute -top-2 -right-2 w-24 h-24 opacity-45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 8 C 68 18, 54 42, 34 52" stroke="#D6BEA0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M72 22 C 56 14, 42 18, 36 28 C 50 32, 62 30, 72 22 Z" fill="#98A47B"/>
+          </svg>
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label for="contact-name" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Naam *</label>
+              <input id="contact-name" type="text" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="Jouw naam" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">E-mailadres *</label>
+              <input id="contact-email" type="email" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="naam@voorbeeld.nl" />
+            </div>
+            <div>
+              <label for="contact-service" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Onderwerp</label>
+              <select id="contact-service" class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/80 border border-oak-300/25 text-dune-50 focus:outline-none focus:border-oak-300 text-sm">
+                <option value="Styling &amp; Interieuradvies">Styling &amp; Interieuradvies</option>
+                <option value="Ordenen, Opruimen &amp; Organiseren">Ordenen, Opruimen &amp; Organiseren</option>
+                <option value="Moodboard / 2D-3D Plan">Moodboard / 2D-3D Plan</option>
+              </select>
+            </div>
+            <div>
+              <label for="contact-message" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Bericht *</label>
+              <textarea id="contact-message" rows="4" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="Vertel kort waar je hulp bij zoekt…"></textarea>
+            </div>
+            <button type="submit" class="arch-btn w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 font-medium text-sm hover:brightness-105 shadow-md">
+              <svg class="btn-sprig w-4 h-4 text-moss-800/85" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.85"/>
+              </svg>
+              <span>Verzenden</span>
+            </button>
+            <p id="form-feedback" class="hidden text-xs text-oak-300 text-center pt-1">
+              Je e-mailprogramma wordt geopend om je bericht naar info@harmoniestyling.nl te versturen.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-timber-900 text-dune-100 py-12 px-5 sm:px-8 lg:px-14 border-t border-oak-300/20">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-oak-300/75">
+      <p>© 2026 Harmoniestyling — Gemaakt voor jou • Koningsbosch, Nederland</p>
+      <p><a href="mailto:info@harmoniestyling.nl" class="hover:text-white">info@harmoniestyling.nl</a> • <a href="tel:+31644435579" class="hover:text-white">+31(0) 644435579</a></p>
+    </div>
+  </footer>
+
+  <script src="./scripts/script.js" defer></script>
+</body>
+</html>

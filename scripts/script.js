@@ -143,11 +143,11 @@
     btn.addEventListener('click', () => {
       const cat = btn.getAttribute('data-filter');
       filterBtns.forEach((b) => {
-        b.classList.remove('bg-plum-900', 'text-rosegold-200', 'shadow-sm');
-        b.classList.add('bg-linen-50', 'text-plum-900/80');
+        b.classList.remove('bg-moss-800', 'text-dune-50', 'shadow-sm');
+        b.classList.add('bg-dune-50', 'text-timber-900/80');
       });
-      btn.classList.add('bg-plum-900', 'text-rosegold-200', 'shadow-sm');
-      btn.classList.remove('bg-linen-50', 'text-plum-900/80');
+      btn.classList.add('bg-moss-800', 'text-dune-50', 'shadow-sm');
+      btn.classList.remove('bg-dune-50', 'text-timber-900/80');
 
       projectCards.forEach((card) => {
         const cardCat = card.getAttribute('data-category');
@@ -227,6 +227,11 @@
    * ------------------------------------------------------------------- */
   const canvas = document.getElementById('leaf-canvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
+  const branchTL = document.getElementById('branch-tl');
+  const branchTR = document.getElementById('branch-tr');
+  const branchML = document.getElementById('branch-ml');
+  const branchMR = document.getElementById('branch-mr');
+  const branchBL = document.getElementById('branch-bl');
   const branchBR = document.getElementById('branch-br');
 
   let width = canvas ? (canvas.width = window.innerWidth) : window.innerWidth;
@@ -254,14 +259,21 @@
     }
   }, { passive: true });
 
-  const branchState = { br: { angle: 0, vel: 0 } };
+  const branchState = {
+    tl: { angle: 0, vel: 0 },
+    tr: { angle: 0, vel: 0 },
+    ml: { angle: 0, vel: 0 },
+    mr: { angle: 0, vel: 0 },
+    bl: { angle: 0, vel: 0 },
+    br: { angle: 0, vel: 0 }
+  };
   const leaves = [];
   const MAX_LEAVES = 42;
 
   const leafColors = [
-    { main: '#E5B99B', edge: '#F7E4D4', vein: '#B88367' },
-    { main: '#D4A387', edge: '#F0D2BC', vein: '#9C684C' },
-    { main: '#C99374', edge: '#E8C3A9', vein: '#82523A' }
+    { main: '#7C8C5E', edge: '#B7C49E', vein: '#4F5D41' },
+    { main: '#98A47B', edge: '#D6DEC2', vein: '#6E7855' },
+    { main: '#B8936D', edge: '#EAE1D5', vein: '#8B6744' }
   ];
 
   function createLeaf(x, y, burst = false) {
@@ -325,17 +337,36 @@
     });
   });
 
-  if (branchBR) {
-    branchBR.addEventListener('click', (e) => {
+  [
+    { el: branchTL, key: 'tl', dir: 1 },
+    { el: branchTR, key: 'tr', dir: -1 },
+    { el: branchML, key: 'ml', dir: 1 },
+    { el: branchMR, key: 'mr', dir: -1 },
+    { el: branchBL, key: 'bl', dir: 1 },
+    { el: branchBR, key: 'br', dir: -1 }
+  ].forEach(({ el, key, dir }) => {
+    if (!el) return;
+    el.addEventListener('click', (e) => {
       e.stopPropagation();
-      const rect = branchBR.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
       const cx = e.clientX || rect.left + rect.width * 0.5;
       const cy = e.clientY || rect.top + rect.height * 0.5;
-      branchState.br.vel -= 0.035;
+      branchState[key].vel += dir * 0.038;
       triggerSunRipple(cx, cy);
       spawnLeafBurst(cx, cy, 7);
     });
-  }
+  });
+
+  document.querySelectorAll('.card-stalk').forEach((stalk) => {
+    stalk.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = stalk.getBoundingClientRect();
+      const cx = e.clientX || rect.left + rect.width * 0.5;
+      const cy = e.clientY || rect.top + rect.height * 0.5;
+      triggerSunRipple(cx, cy);
+      spawnLeafBurst(cx, cy, 4);
+    });
+  });
 
   function drawLeaf(leaf) {
     if (!ctx) return;
@@ -417,19 +448,77 @@
       }
     }
 
-    const t = timestamp * 0.0012;
+    const t = timestamp * 0.0014;
+
+    if (branchTL) {
+      let targetTL = Math.sin(t) * 3.8 + Math.cos(t * 0.6) * 1.4;
+      if (pointer.active && pointer.x < 320 && pointer.y < 320) {
+        targetTL += (1 - Math.hypot(pointer.x, pointer.y) / 450) * 6.5;
+      }
+      branchState.tl.vel += (targetTL - branchState.tl.angle) * 0.035;
+      branchState.tl.vel *= 0.88;
+      branchState.tl.angle += branchState.tl.vel;
+      const bobTL = Math.sin(t * 0.8) * 3;
+      branchTL.style.transform = `translateY(${bobTL.toFixed(1)}px) rotate(${branchState.tl.angle.toFixed(2)}deg)`;
+    }
+
+    if (branchTR) {
+      let targetTR = Math.cos(t * 0.9 + 0.5) * 4.0;
+      if (pointer.active && pointer.x > width - 260 && pointer.y < 280) {
+        targetTR -= (1 - Math.hypot(width - pointer.x, pointer.y) / 380) * 6.0;
+      }
+      branchState.tr.vel += (targetTR - branchState.tr.angle) * 0.035;
+      branchState.tr.vel *= 0.88;
+      branchState.tr.angle += branchState.tr.vel;
+      const bobTR = Math.cos(t * 0.75) * 3;
+      branchTR.style.transform = `translateY(${bobTR.toFixed(1)}px) rotate(${branchState.tr.angle.toFixed(2)}deg)`;
+    }
+
+    if (branchML) {
+      let targetML = Math.sin(t * 1.1 + 1.4) * 4.4;
+      if (pointer.active && pointer.x < 220 && Math.abs(pointer.y - height * 0.48) < 160) {
+        targetML += 5.5;
+      }
+      branchState.ml.vel += (targetML - branchState.ml.angle) * 0.035;
+      branchState.ml.vel *= 0.88;
+      branchState.ml.angle += branchState.ml.vel;
+      branchML.style.transform = `rotate(${branchState.ml.angle.toFixed(2)}deg)`;
+    }
+
+    if (branchMR) {
+      let targetMR = Math.cos(t * 0.95 + 0.8) * 3.8;
+      if (pointer.active && pointer.x > width - 240 && Math.abs(pointer.y - height * 0.35) < 180) {
+        targetMR -= 5.5;
+      }
+      branchState.mr.vel += (targetMR - branchState.mr.angle) * 0.035;
+      branchState.mr.vel *= 0.88;
+      branchState.mr.angle += branchState.mr.vel;
+      branchMR.style.transform = `rotate(${branchState.mr.angle.toFixed(2)}deg)`;
+    }
+
+    if (branchBL) {
+      let targetBL = Math.sin(t * 0.85 + 2.1) * 3.6;
+      if (pointer.active && pointer.x < 280 && pointer.y > height - 280) {
+        targetBL += (1 - Math.hypot(pointer.x, height - pointer.y) / 400) * 6.0;
+      }
+      branchState.bl.vel += (targetBL - branchState.bl.angle) * 0.035;
+      branchState.bl.vel *= 0.88;
+      branchState.bl.angle += branchState.bl.vel;
+      branchBL.style.transform = `rotate(${branchState.bl.angle.toFixed(2)}deg)`;
+    }
+
     if (branchBR) {
-      let targetBR = Math.cos(t * 0.9) * 1.3;
+      let targetBR = Math.cos(t * 0.9) * 3.6 + Math.sin(t * 0.5) * 1.2;
       let shiftX_BR = 0;
       let shiftY_BR = 0;
       if (pointer.active && pointer.x > width - 340 && pointer.y > height - 300) {
         const proximity = 1 - Math.hypot(width - pointer.x, height - pointer.y) / 450;
-        targetBR -= proximity * 6.0;
+        targetBR -= proximity * 6.5;
         shiftX_BR = -proximity * 5;
         shiftY_BR = -proximity * 5;
       }
-      branchState.br.vel += (targetBR - branchState.br.angle) * 0.04;
-      branchState.br.vel *= 0.86;
+      branchState.br.vel += (targetBR - branchState.br.angle) * 0.035;
+      branchState.br.vel *= 0.88;
       branchState.br.angle += branchState.br.vel;
       branchBR.style.transform = `translate3d(${shiftX_BR}px, ${shiftY_BR}px, 0) rotate(${branchState.br.angle.toFixed(2)}deg)`;
     }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interieurstyling &amp; opruimcoaching in Nederland | Harmoniestyling</title>
-  <meta name="description" content="Harmoniestyling — Interieuradvies, kleuradvies, verlichtingsadvies én ordenen, opruimen en organiseren in Nederland. Gevestigd in Koningsbosch." />
+  <meta name="description" content="Harmoniestyling — Geïnspireerd door de natuur. Interieuradvies, kleuradvies, verlichtingsadvies én ordenen, opruimen en organiseren in Nederland." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,23 +14,29 @@
       theme: {
         extend: {
           colors: {
-            plum: {
-              950: '#1D0B17',
-              900: '#2B1222',
-              800: '#3D1A30',
-              700: '#542643'
+            timber: {
+              950: '#2D2621',
+              900: '#3E3232',
+              800: '#5A4949',
+              700: '#745D5D'
             },
-            rosegold: {
-              200: '#F4DFD0',
-              300: '#E5B99B',
-              400: '#D4A387',
-              500: '#B88367'
+            moss: {
+              800: '#3F4B34',
+              700: '#4F5D41',
+              500: '#6E7855',
+              300: '#98A47B'
             },
-            linen: {
-              50: '#FCFBF9',
-              100: '#F9F6F2',
-              200: '#F1EBE3',
-              300: '#E4DBD0'
+            oak: {
+              200: '#EAE1D5',
+              300: '#D6BEA0',
+              400: '#B8936D',
+              500: '#9A744F'
+            },
+            dune: {
+              50: '#FCFBF8',
+              100: '#F7F3ED',
+              200: '#EFE8DF',
+              300: '#E2D6C7'
             }
           },
           fontFamily: {
@@ -43,28 +49,80 @@
   </script>
   <link rel="stylesheet" href="./styles/style.css" />
 </head>
-<body class="antialiased selection:bg-rosegold-300/40 selection:text-plum-900">
+<body class="antialiased selection:bg-oak-300/40 selection:text-timber-900">
 
   <!-- ===================================================================== -->
-  <!-- 1. INTERACTIVE CORNER-PEEKING BOTANICAL OVERLAY + FALLING LEAVES      -->
+  <!-- 1. INTERACTIVE NATURE-INSPIRED OLIVE & OAK FOLIAGE + FALLING LEAVES   -->
   <!-- ===================================================================== -->
   <div id="botanical-stage" class="fixed inset-0 pointer-events-none z-30 overflow-hidden" aria-hidden="true">
     <canvas id="leaf-canvas" class="w-full h-full block"></canvas>
 
-    <!-- Bottom-Right Corner Interactive Foliage -->
-    <div id="branch-br" class="fixed -bottom-8 -right-8 w-44 sm:w-60 md:w-[280px] pointer-events-auto cursor-pointer select-none origin-bottom-right transition-filter duration-500 hover:brightness-110" title="Klik om gouden bladeren los te laten">
-      <svg viewBox="0 0 380 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_12px_28px_rgba(43,18,34,0.16)]">
+    <!-- Top-Left Medium Curly Vine Stalk -->
+    <div id="branch-tl" class="side-stalk fixed top-20 -left-5 w-32 sm:w-44 md:w-56 pointer-events-auto cursor-pointer select-none origin-top-left" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_10px_22px_rgba(45,38,33,0.14)]">
+        <path d="M-8 12 C 48 36, 78 96, 132 126 C 172 148, 206 132, 218 106 C 228 84, 208 66, 190 78" stroke="#6E7855" stroke-width="2" stroke-linecap="round"/>
+        <path d="M44 44 C 74 28, 102 36, 112 52 C 88 58, 62 56, 44 44 Z" fill="#98A47B" opacity="0.88"/>
+        <path d="M74 74 C 54 102, 58 134, 74 148 C 84 126, 86 98, 74 74 Z" fill="#6E7855" opacity="0.82"/>
+        <path d="M114 114 C 148 98, 178 108, 190 126 C 164 134, 136 128, 114 114 Z" fill="#B8936D" opacity="0.82"/>
+        <path d="M148 132 C 136 164, 146 194, 166 204 C 174 180, 168 154, 148 132 Z" fill="#98A47B" opacity="0.76"/>
+        <path d="M190 118 C 212 96, 238 96, 248 108 C 230 122, 208 124, 190 118 Z" fill="#6E7855" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <!-- Mid-Left Small Curly Sprig -->
+    <div id="branch-ml" class="side-stalk hidden md:block fixed top-[48%] -left-4 w-24 lg:w-28 pointer-events-auto cursor-pointer select-none origin-left opacity-80" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M-4 88 C 34 72, 62 48, 92 54 C 114 58, 122 80, 104 92 C 92 100, 78 90, 86 78" stroke="#6E7855" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M28 72 C 42 46, 66 36, 80 42 C 66 58, 46 68, 28 72 Z" fill="#98A47B" opacity="0.85"/>
+        <path d="M52 62 C 64 84, 84 98, 98 96 C 84 78, 68 66, 52 62 Z" fill="#B8936D" opacity="0.78"/>
+      </svg>
+    </div>
+
+    <!-- Mid-Right Medium Curly Wreath Arc -->
+    <div id="branch-mr" class="side-stalk hidden lg:block fixed top-[32%] -right-5 w-32 xl:w-40 pointer-events-auto cursor-pointer select-none origin-right opacity-85" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 190 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M185 18 C 122 52, 92 118, 118 176 C 134 212, 166 226, 186 238" stroke="#6E7855" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M138 48 C 102 44, 78 58, 70 76 C 96 80, 120 68, 138 48 Z" fill="#98A47B" opacity="0.82"/>
+        <path d="M114 96 C 78 98, 54 116, 48 136 C 76 136, 100 120, 114 96 Z" fill="#B8936D" opacity="0.78"/>
+        <path d="M112 148 C 82 164, 68 188, 72 208 C 96 196, 110 174, 112 148 Z" fill="#6E7855" opacity="0.8"/>
+        <path d="M138 194 C 114 214, 108 238, 118 252 C 136 238, 144 216, 138 194 Z" fill="#98A47B" opacity="0.74"/>
+      </svg>
+    </div>
+
+    <!-- Top-Right Small Curly Stalk -->
+    <div id="branch-tr" class="side-stalk hidden sm:block fixed top-20 -right-4 w-28 md:w-36 pointer-events-auto cursor-pointer select-none origin-top-right opacity-85" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M182 14 C 138 36, 114 78, 76 102 C 52 116, 36 96, 52 78 C 62 66, 78 76, 70 90" stroke="#6E7855" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M142 36 C 118 24, 96 30, 88 44 C 108 50, 128 48, 142 36 Z" fill="#98A47B" opacity="0.86"/>
+        <path d="M114 68 C 122 92, 112 116, 96 124 C 92 104, 98 84, 114 68 Z" fill="#B8936D" opacity="0.8"/>
+        <path d="M84 96 C 64 114, 58 138, 66 150 C 82 138, 88 118, 84 96 Z" fill="#6E7855" opacity="0.78"/>
+      </svg>
+    </div>
+
+    <!-- Bottom-Left Curly Olive Wreath Corner -->
+    <div id="branch-bl" class="side-stalk hidden sm:block fixed -bottom-6 -left-6 w-36 md:w-48 pointer-events-auto cursor-pointer select-none origin-bottom-left opacity-85" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M10 210 C 32 142, 86 112, 144 128 C 176 138, 184 174, 158 192 C 142 204, 124 190, 134 174" stroke="#6E7855" stroke-width="2" stroke-linecap="round"/>
+        <path d="M36 164 C 18 136, 26 108, 44 98 C 54 120, 50 146, 36 164 Z" fill="#98A47B" opacity="0.85"/>
+        <path d="M74 130 C 78 100, 102 84, 122 90 C 112 112, 94 126, 74 130 Z" fill="#B8936D" opacity="0.8"/>
+        <path d="M118 124 C 142 104, 172 104, 186 118 C 166 134, 140 136, 118 124 Z" fill="#6E7855" opacity="0.78"/>
+      </svg>
+    </div>
+
+    <!-- Bottom-Right Corner Interactive Olive Foliage -->
+    <div id="branch-br" class="side-stalk fixed -bottom-8 -right-8 w-44 sm:w-60 md:w-[280px] pointer-events-auto cursor-pointer select-none origin-bottom-right" title="Klik om bladeren los te laten">
+      <svg viewBox="0 0 380 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_12px_28px_rgba(45,38,33,0.16)]">
         <defs>
           <linearGradient id="heroBranchBR" x1="380" y1="340" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#D4A387"/>
-            <stop offset="50%" stop-color="#E5B99B"/>
-            <stop offset="100%" stop-color="#9A664B" stop-opacity="0.25"/>
+            <stop offset="0%" stop-color="#6E7855"/>
+            <stop offset="50%" stop-color="#98A47B"/>
+            <stop offset="100%" stop-color="#B8936D" stop-opacity="0.3"/>
           </linearGradient>
         </defs>
         <path d="M395 352 C 308 286, 220 214, 118 122" stroke="url(#heroBranchBR)" stroke-width="2.3" stroke-linecap="round"/>
-        <path d="M326 298 C 276 310, 238 294, 224 272 C 256 264, 298 274, 326 298 Z" fill="url(#heroBranchBR)" opacity="0.92"/>
+        <path d="M326 298 C 276 310, 238 294, 224 272 C 256 264, 298 274, 326 298 Z" fill="url(#heroBranchBR)" opacity="0.9"/>
         <path d="M298 276 C 314 232, 300 192, 278 176 C 268 208, 276 246, 298 276 Z" fill="url(#heroBranchBR)" opacity="0.78"/>
-        <path d="M256 242 C 202 256, 162 238, 146 214 C 182 204, 224 216, 256 242 Z" fill="url(#heroBranchBR)" opacity="0.9"/>
+        <path d="M256 242 C 202 256, 162 238, 146 214 C 182 204, 224 216, 256 242 Z" fill="url(#heroBranchBR)" opacity="0.88"/>
         <path d="M230 220 C 248 176, 232 134, 210 118 C 200 150, 206 188, 230 220 Z" fill="url(#heroBranchBR)" opacity="0.72"/>
         <path d="M184 180 C 136 192, 102 174, 88 152 C 118 144, 156 156, 184 180 Z" fill="url(#heroBranchBR)" opacity="0.82"/>
       </svg>
@@ -72,54 +130,60 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 2. SCROLL-RESPONSIVE HEADER (Deep Plum, Gold Stacked Logo, Wide Nav)  -->
+  <!-- 2. SCROLL-RESPONSIVE HEADER (Warm Timber, Oak-Gold Stacked Logo)      -->
   <!-- ===================================================================== -->
   <header id="site-header" class="site-header header-preload fixed top-0 inset-x-0 z-40">
     <div class="header-inner max-w-[88rem] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-6">
-      <!-- Stacked Gold Logo: Icons on top, Brand text directly below with breathing room -->
+      <!-- Stacked Logo: Icons on top, Brand text directly below -->
       <a href="#" class="group flex flex-col items-center shrink-0 py-1.5 focus:outline-none" aria-label="Harmoniestyling Home">
         <div class="flex items-center gap-3">
           <svg class="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-1000 group-hover:scale-105" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="logoGold" x1="10" y1="14" x2="62" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F7E4D4"/>
-                <stop offset="50%" stop-color="#E5B99B"/>
-                <stop offset="100%" stop-color="#C48E70"/>
+              <linearGradient id="logoOakGold" x1="10" y1="14" x2="62" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7F3ED"/>
+                <stop offset="50%" stop-color="#D6BEA0"/>
+                <stop offset="100%" stop-color="#9A744F"/>
               </linearGradient>
             </defs>
-            <rect x="46" y="16" width="6" height="12" rx="1" fill="url(#logoGold)"/>
-            <path d="M12 34L36 14L60 34" stroke="url(#logoGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 30V56H53V30" stroke="url(#logoGold)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="30" cy="38" r="2.2" stroke="url(#logoGold)" stroke-width="2"/>
-            <circle cx="42" cy="38" r="2.2" stroke="url(#logoGold)" stroke-width="2"/>
-            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="url(#logoGold)" stroke-width="2.3" stroke-linecap="round"/>
+            <rect x="46" y="16" width="6" height="12" rx="1" fill="url(#logoOakGold)"/>
+            <path d="M12 34L36 14L60 34" stroke="url(#logoOakGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 30V56H53V30" stroke="url(#logoOakGold)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="38" r="2.2" stroke="url(#logoOakGold)" stroke-width="2"/>
+            <circle cx="42" cy="38" r="2.2" stroke="url(#logoOakGold)" stroke-width="2"/>
+            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="url(#logoOakGold)" stroke-width="2.3" stroke-linecap="round"/>
           </svg>
-          <span class="w-[1px] h-6 sm:h-7 bg-gradient-to-b from-transparent via-rosegold-300 to-transparent"></span>
-          <span class="font-serif text-2xl sm:text-[1.7rem] font-medium text-rosegold-gradient leading-none select-none">H</span>
+          <span class="w-[1px] h-6 sm:h-7 bg-gradient-to-b from-transparent via-oak-300 to-transparent"></span>
+          <span class="font-serif text-2xl sm:text-[1.7rem] font-medium text-oak-gradient leading-none select-none">H</span>
         </div>
-        <span class="font-serif text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-rosegold-200 leading-none mt-2">
+        <span class="font-serif text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-dune-100 leading-none mt-2">
           Harmoniestyling
         </span>
-        <span class="text-[7px] sm:text-[8px] tracking-[0.34em] uppercase text-rosegold-300/80 font-light leading-none mt-1.5">
+        <span class="text-[7px] sm:text-[8px] tracking-[0.34em] uppercase text-oak-300/85 font-light leading-none mt-1.5">
           Gemaakt voor jou
         </span>
       </a>
 
       <!-- Widened Desktop Navigation Box -->
-      <nav class="hidden lg:flex items-center justify-center gap-12 xl:gap-16 px-10 py-2.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-rosegold-300/20 bg-plum-950/35 text-sm font-normal tracking-wide text-rosegold-200/90">
-        <a href="#visie" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Over Nathalie</a>
-        <a href="#diensten" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Diensten</a>
-        <a href="#portfolio" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Projecten</a>
-        <a href="#contact" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Contact</a>
+      <nav class="hidden lg:flex items-center justify-center gap-9 xl:gap-12 px-10 py-2.5 rounded-tl-2xl rounded-br-2xl rounded-tr-sm rounded-bl-sm border border-oak-300/25 bg-timber-950/35 text-sm font-normal tracking-wide text-dune-100/95">
+        <a href="./over-mijzelf.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Over Nathalie</a>
+        <a href="./interieuradvies.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Interieuradvies</a>
+        <a href="./opruimcoaching.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Opruimcoaching</a>
+        <a href="./projecten.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Projecten</a>
+        <a href="./contact.html" class="hover:text-white transition-colors duration-500 whitespace-nowrap">Contact</a>
       </nav>
 
       <!-- Desktop CTA & Mobile Menu Toggle -->
       <div class="flex items-center gap-3 shrink-0">
-        <a href="#contact" class="arch-btn hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-xs sm:text-sm font-medium bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 hover:brightness-105 shadow-sm">
-          Afspraak plannen
+        <a href="#contact" class="arch-btn hidden sm:inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-medium bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 hover:brightness-105 shadow-sm">
+          <span>Afspraak plannen</span>
+          <svg class="btn-sprig w-4 h-4 text-moss-800/80" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.8"/>
+            <path d="M15 12 C 20 12, 23 15, 23 19 C 19 19, 16 16, 15 12 Z" fill="currentColor" opacity="0.65"/>
+          </svg>
         </a>
 
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-tl-xl rounded-br-xl border border-rosegold-300/35 text-rosegold-200 hover:bg-plum-800/70 transition-colors" aria-label="Menu openen" aria-expanded="false">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-tl-xl rounded-br-xl border border-oak-300/40 text-dune-100 hover:bg-timber-800/70 transition-colors" aria-label="Menu openen" aria-expanded="false">
           <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
           </svg>
@@ -137,95 +201,124 @@
       <a href="#" class="mobile-nav-link flex flex-col items-center py-1 focus:outline-none" aria-label="Harmoniestyling Home">
         <div class="flex items-center gap-3">
           <svg class="w-7 h-7" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="46" y="16" width="6" height="12" rx="1" fill="#E5B99B"/>
-            <path d="M12 34L36 14L60 34" stroke="#E5B99B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 30V56H53V30" stroke="#E5B99B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="30" cy="38" r="2.2" stroke="#E5B99B" stroke-width="2"/>
-            <circle cx="42" cy="38" r="2.2" stroke="#E5B99B" stroke-width="2"/>
-            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="#E5B99B" stroke-width="2.3" stroke-linecap="round"/>
+            <rect x="46" y="16" width="6" height="12" rx="1" fill="#D6BEA0"/>
+            <path d="M12 34L36 14L60 34" stroke="#D6BEA0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 30V56H53V30" stroke="#D6BEA0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="38" r="2.2" stroke="#D6BEA0" stroke-width="2"/>
+            <circle cx="42" cy="38" r="2.2" stroke="#D6BEA0" stroke-width="2"/>
+            <path d="M28 45.5C30.5 48.8 41.5 48.8 44 45.5" stroke="#D6BEA0" stroke-width="2.3" stroke-linecap="round"/>
           </svg>
-          <span class="w-[1px] h-6 bg-gradient-to-b from-transparent via-rosegold-300 to-transparent"></span>
-          <span class="font-serif text-2xl font-medium text-rosegold-gradient leading-none">H</span>
+          <span class="w-[1px] h-6 bg-gradient-to-b from-transparent via-oak-300 to-transparent"></span>
+          <span class="font-serif text-2xl font-medium text-oak-gradient leading-none">H</span>
         </div>
-        <span class="font-serif text-[10px] tracking-[0.28em] uppercase text-rosegold-200 leading-none mt-2">Harmoniestyling</span>
+        <span class="font-serif text-[10px] tracking-[0.28em] uppercase text-dune-100 leading-none mt-2">Harmoniestyling</span>
       </a>
 
-      <button id="mobile-menu-close" type="button" class="p-3 rounded-tl-xl rounded-br-xl border border-rosegold-300/35 text-rosegold-200 hover:bg-plum-800/70 transition-colors duration-500" aria-label="Menu sluiten">
+      <button id="mobile-menu-close" type="button" class="p-3 rounded-tl-xl rounded-br-xl border border-oak-300/40 text-dune-100 hover:bg-timber-800/70 transition-colors duration-500" aria-label="Menu sluiten">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
 
-    <nav class="flex flex-col items-center justify-center space-y-6 text-center my-auto">
-      <a href="#visie" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Over Nathalie</a>
-      <a href="#diensten" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Diensten</a>
-      <a href="#portfolio" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Projecten</a>
-      <a href="#contact" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-rosegold-200 hover:text-white transition-colors duration-500">Contact</a>
+    <nav class="flex flex-col items-center justify-center space-y-5 text-center my-auto">
+      <a href="./over-mijzelf.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-dune-100 hover:text-white transition-colors duration-500">Over Nathalie</a>
+      <a href="./interieuradvies.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-dune-100 hover:text-white transition-colors duration-500">Interieuradvies</a>
+      <a href="./opruimcoaching.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-dune-100 hover:text-white transition-colors duration-500">Opruimcoaching</a>
+      <a href="./projecten.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-dune-100 hover:text-white transition-colors duration-500">Projecten</a>
+      <a href="./contact.html" class="mobile-nav-item mobile-nav-link font-serif text-3xl sm:text-4xl text-dune-100 hover:text-white transition-colors duration-500">Contact</a>
       <div class="mobile-nav-item pt-4">
-        <a href="#contact" class="mobile-nav-link arch-btn inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 shadow-lg">
-          Afspraak plannen
+        <a href="./contact.html" class="mobile-nav-link arch-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-medium bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 shadow-lg">
+          <span>Afspraak plannen</span>
+          <svg class="btn-sprig w-4 h-4 text-moss-800/85" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.85"/>
+          </svg>
         </a>
       </div>
     </nav>
 
-    <div class="text-center text-xs text-rosegold-300/60 tracking-wider">
+    <div class="text-center text-xs text-oak-300/75 tracking-wider">
       Koningsbosch, Nederland • info@harmoniestyling.nl
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3. FULL-BLEED KEN BURNS HERO SECTION (Bottom-Left Text & CTA)         -->
+  <!-- 3. FULL-BLEED KEN BURNS HERO SECTION (Natural Daylight & Botanicals)  -->
   <!-- ===================================================================== -->
   <main>
-    <section class="relative min-h-screen w-full flex items-end overflow-hidden bg-plum-950">
-      <!-- Ken Burns Motion Picture Slideshow -->
+    <section class="relative min-h-screen w-full flex items-end overflow-hidden bg-timber-950">
+      <!-- Ken Burns Motion Picture Slideshow using Nathalie's brightest natural visuals -->
       <div id="hero-kenburns" class="absolute inset-0 overflow-hidden">
         <img
-          src="./images/1000086068-standard-yy14es.jpg"
-          alt="Hotel-chic interieurplan door Harmoniestyling"
+          src="./images/untitled-90-1-high.png"
+          alt="Licht, warm en natuurlijk woonkamerinterieur door Harmoniestyling"
           class="hero-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-100"
         />
         <img
           src="./images/81327-high-w0jyap.jpg"
-          alt="Sfeervol woonkamer- en kleuradvies door Harmoniestyling"
+          alt="Botanisch interieur- en lichtplan door Harmoniestyling"
           class="hero-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-0"
         />
         <img
-          src="./images/img_3695-high.jpg"
-          alt="Warm & Modern moodboard door Harmoniestyling"
+          src="./images/balans-natuur-high.jpg"
+          alt="Geïnspireerd door de natuur — rust en balans"
           class="hero-slide ken-burns-slide absolute inset-0 w-full h-full object-cover opacity-0"
         />
       </div>
 
-      <!-- Atmospheric Vignette for Bottom-Left Legibility -->
-      <div class="absolute inset-0 bg-gradient-to-t from-plum-950/90 via-plum-950/35 to-plum-950/45 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-plum-950/75 via-plum-950/25 to-transparent pointer-events-none"></div>
+      <!-- Warm Timber & Moss Vignette for Bottom-Left Legibility -->
+      <div class="absolute inset-0 bg-gradient-to-t from-timber-950/90 via-timber-950/35 to-timber-950/40 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-timber-950/75 via-timber-950/25 to-transparent pointer-events-none"></div>
 
-      <!-- Bottom-Left Restyled Hero Text & CTA (Slides Out From Behind Left Border) -->
+      <!-- Bottom-Left Hero Text & CTA (Slides Out From Behind Left Border) -->
       <div id="hero-content" class="relative z-10 max-w-[88rem] mx-auto w-full px-6 sm:px-10 lg:px-14 pb-14 sm:pb-20 pt-32">
-        <div class="hero-border-box max-w-xl pl-5 sm:pl-8 space-y-5">
+        <div class="hero-border-box max-w-xl pl-5 sm:pl-8 space-y-5 relative">
+          <!-- Slow-Rotating Botanical Wreath Behind Hero Text -->
+          <svg class="wreath-spin-slow absolute -top-20 -left-16 w-64 sm:w-80 h-auto opacity-20" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="130" cy="130" r="98" stroke="#D6BEA0" stroke-width="1.2" stroke-dasharray="4 7"/>
+            <path d="M44 130 C 44 74, 86 36, 142 36" stroke="#98A47B" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M216 130 C 216 186, 174 224, 118 224" stroke="#D6BEA0" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="64" cy="72" rx="8" ry="15" transform="rotate(35 64 72)" fill="#98A47B"/>
+            <ellipse cx="104" cy="42" rx="7" ry="14" transform="rotate(72 104 42)" fill="#D6BEA0"/>
+            <ellipse cx="196" cy="188" rx="8" ry="15" transform="rotate(35 196 188)" fill="#98A47B"/>
+            <ellipse cx="156" cy="218" rx="7" ry="14" transform="rotate(72 156 218)" fill="#D6BEA0"/>
+          </svg>
+          <svg class="text-stalk-bg absolute -top-14 -left-10 w-44 sm:w-56 h-auto opacity-30" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 144 C 48 92, 104 62, 176 48 C 198 44, 206 64, 188 74" stroke="#D6BEA0" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M58 98 C 60 66, 84 48, 106 52 C 92 76, 76 92, 58 98 Z" fill="#98A47B"/>
+            <path d="M108 68 C 124 40, 152 30, 170 40 C 150 60, 128 68, 108 68 Z" fill="#D6BEA0"/>
+          </svg>
           <span class="hero-border-line" aria-hidden="true"></span>
           <div class="hero-mask">
-            <h1 class="hero-slide-out hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-linen-50 font-normal">
-              Rust, overzicht en <span class="italic text-rosegold-300">harmonie</span> in jouw eigen thuis.
+            <h1 class="hero-slide-out hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-dune-50 font-normal">
+              De rust van buiten, de <span class="italic text-oak-300">warmte</span> van thuis.
             </h1>
           </div>
           <div class="hero-mask">
-            <p class="hero-slide-out hero-delay-2 text-sm sm:text-base text-rosegold-200/85 font-light max-w-md leading-relaxed">
-              Interieur-, kleur- &amp; verlichtingsadvies én opruimcoaching op maat in Nederland.
+            <p class="hero-slide-out hero-delay-2 text-sm sm:text-base text-dune-100/90 font-light max-w-md leading-relaxed">
+              Ik haal de natuur niet in huis — ik vertaal haar naar een interieur dat past bij wie jij bent.
             </p>
           </div>
           <div class="hero-mask pt-1">
             <div class="hero-slide-out hero-delay-3 flex flex-wrap items-center gap-3.5">
-              <a href="#portfolio" class="arch-btn inline-flex items-center gap-3 px-7 py-3.5 bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 text-sm font-medium shadow-lg hover:brightness-105">
+              <a href="#portfolio" class="arch-btn inline-flex items-center gap-3 px-7 py-3.5 bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 text-sm font-medium shadow-lg hover:brightness-105">
+                <svg class="btn-sprig w-4 h-4 text-moss-800/85" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.85"/>
+                  <path d="M15 12 C 20 12, 23 15, 23 19 C 19 19, 16 16, 15 12 Z" fill="currentColor" opacity="0.7"/>
+                </svg>
                 <span>Bekijk projecten</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <a href="#contact" class="arch-btn inline-flex items-center justify-center px-6 py-3.5 bg-plum-950/50 backdrop-blur-md text-rosegold-200 text-sm font-normal hover:bg-plum-900/75">
-                Kennismaken
+              <a href="#contact" class="arch-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-timber-950/55 backdrop-blur-md text-dune-100 text-sm font-normal hover:bg-moss-800/75">
+                <svg class="btn-sprig w-4 h-4 text-oak-300" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 23 C 11 16, 15 11, 22 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M11 16 C 10 11, 13 7, 17 7 C 17 11, 14 15, 11 16 Z" fill="currentColor" opacity="0.8"/>
+                </svg>
+                <span>Kennismaken</span>
               </a>
             </div>
           </div>
@@ -234,47 +327,85 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 4. OVER MIJZELF / VISIE & PUBLICATIE                                  -->
+    <!-- 4. OVER MIJZELF / GEÏNSPIREERD DOOR DE NATUUR                         -->
     <!-- ===================================================================== -->
-    <section id="visie" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14 bg-linen-50 border-y border-rosegold-400/20">
+    <section id="visie" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14 bg-dune-50 border-y border-oak-400/20">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-6 items-center reveal">
-          <div class="arch-card relative w-full max-w-sm overflow-hidden shadow-lg aspect-[4/4]">
+        <div class="lg:col-span-5 flex flex-col gap-6 items-center reveal relative">
+          <!-- Decorative Wreath Framing Nathalie's Portrait -->
+          <svg class="wreath-spin-slow absolute -top-8 -right-4 w-48 h-48 opacity-25 z-0" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="110" cy="110" r="88" stroke="#6E7855" stroke-width="1.4" stroke-dasharray="5 6"/>
+            <ellipse cx="44" cy="64" rx="7" ry="13" transform="rotate(32 44 64)" fill="#98A47B"/>
+            <ellipse cx="176" cy="156" rx="7" ry="13" transform="rotate(32 176 156)" fill="#B8936D"/>
+          </svg>
+          <div class="arch-card relative z-10 w-full max-w-sm overflow-hidden shadow-lg aspect-[4/4]">
             <img
               src="./images/1000097645-high-csygpb.png"
               alt="Nathalie — Interieurstylist en oprichter van Harmoniestyling"
               class="w-full h-full object-cover object-top"
             />
           </div>
-          <div class="arch-card w-full max-w-sm p-4 bg-linen-100 flex items-center gap-4">
+          <div class="arch-card w-full max-w-sm p-4 bg-dune-100 flex items-center gap-4 overflow-hidden">
+            <svg class="card-stalk card-stalk-b absolute -bottom-2 -right-2 w-16 h-16 opacity-60" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84 82 C 56 76, 36 56, 26 28" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M54 66 C 42 54, 42 38, 52 30 C 60 42, 60 56, 54 66 Z" fill="#98A47B"/>
+              <circle cx="26" cy="24" r="3.5" fill="#B8936D"/>
+            </svg>
             <img
               src="./images/screenshot_20260910_234503_facebook-high.jpg"
               alt="Gepubliceerd in The Art of Tessaas"
-              class="w-16 h-20 rounded-tl-xl rounded-br-xl object-cover shrink-0 border border-rosegold-400/30"
+              class="w-16 h-20 rounded-tl-xl rounded-br-xl object-cover shrink-0 border border-oak-400/30"
             />
             <div>
-              <h4 class="font-serif text-base text-plum-900 font-medium">The Art of Tessaas</h4>
-              <p class="text-xs text-plum-900/75 mt-1 leading-relaxed">
+              <h4 class="font-serif text-base text-timber-900 font-medium">The Art of Tessaas</h4>
+              <p class="text-xs text-timber-900/75 mt-1 leading-relaxed">
                 Mijn interieurontwerp is gepubliceerd in het magazine The Art of Tessaas.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-6 reveal reveal-delay-1">
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-[2.75rem] text-plum-900 font-normal leading-tight">
-            “Geïnspireerd door de natuur vertaal ik de rust van buiten naar een interieur dat voelt als thuiskomen.”
+        <div class="lg:col-span-7 relative space-y-6 reveal reveal-delay-1">
+          <!-- Botanical Olive Wreath Behind Quote Text -->
+          <svg class="botanical-wreath-bg w-72 sm:w-96 h-auto opacity-20" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="160" cy="160" r="112" stroke="#6E7855" stroke-width="1.4" stroke-dasharray="6 8"/>
+            <path d="M56 196 C 42 146, 56 88, 102 58" stroke="#6E7855" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M264 124 C 278 174, 264 232, 218 262" stroke="#B8936D" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M72 96 C 94 74, 118 72, 130 84 C 110 96, 88 100, 72 96 Z" fill="#98A47B"/>
+            <path d="M54 134 C 76 122, 98 128, 106 142 C 84 146, 66 142, 54 134 Z" fill="#6E7855"/>
+            <path d="M248 224 C 226 246, 202 248, 190 236 C 210 224, 232 220, 248 224 Z" fill="#B8936D"/>
+            <path d="M266 186 C 244 198, 222 192, 214 178 C 236 174, 254 178, 266 186 Z" fill="#98A47B"/>
+          </svg>
+
+          <h2 class="relative z-10 font-serif text-3xl sm:text-4xl md:text-[2.75rem] text-timber-900 font-normal leading-tight">
+            “Ik haal de natuur niet in huis. Ik vertaal haar naar een interieur.”
           </h2>
-          <p class="text-base sm:text-lg text-plum-900/75 font-light leading-relaxed">
+          <p class="text-base sm:text-lg text-timber-900/75 font-light leading-relaxed">
             Mijn naam is Nathalie, interieurstylist en oprichter van Harmoniestyling. In 2018 behaalde ik mijn diploma Interieurstylist, waarna ik mij via extra opleidingen specialiseerde in tablet-tekenen en lichtplannen. Waar ik vroeger thuis eindeloos schoof met meubels, help ik nu klanten om sfeer, functionaliteit en harmonie samen te brengen.
           </p>
-          <p class="text-sm sm:text-base text-plum-900/70 font-light leading-relaxed">
-            Tijdens een wandeling of hardlooprondje zie ik de kleuren van de lucht, de warmte van de zon, het groen van de natuur en de kracht van natuurlijke materialen. Dat gevoel neem ik mee naar binnen — want een interieur is een plek waar je kunt ademhalen, ontspannen en jezelf kunt zijn.
+          <p class="text-sm sm:text-base text-timber-900/70 font-light leading-relaxed">
+            Als ik buiten ben, kom ik tot rust. Tijdens een wandeling of een hardlooprondje zie ik de kleuren van de lucht, de warmte van de zon, het groen van de natuur en de kracht van natuurlijke materialen. Dat gevoel neem ik mee naar binnen — want een interieur is een plek waar je kunt ademhalen, ontspannen en jezelf kunt zijn.
           </p>
-          <div class="pt-2 flex flex-wrap gap-3 text-xs text-plum-900/80">
-            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-linen-200/80 border-l-2 border-rosegold-400">Diploma Interieurstylist (2018)</span>
-            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-linen-200/80 border-l-2 border-rosegold-400">Tablet-tekenen &amp; Lichtplannen</span>
-            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-linen-200/80 border-l-2 border-rosegold-400">Ook online advies met stalen per post</span>
+
+          <!-- Nathalie's Own Nature Brand Board -->
+          <div
+            class="project-card arch-card cursor-pointer overflow-hidden bg-dune-100 p-3 shadow-sm"
+            data-category="moodboard"
+            data-img="./images/image-high-z2fy6e.png"
+            data-title="Geïnspireerd door de natuur — Harmoniestyling"
+            data-full="De basis van ieder interieur dat ik ontwerp: licht brengt energie, natuur brengt rust, harmonie brengt balans, thuis brengt geluk en details maken het verschil. Met natuurlijke tinten zoals Dune, Tarwe, Eikenhout, Olijfgroen, Mosgroen en Terracotta."
+          >
+            <img
+              src="./images/image-high-z2fy6e.png"
+              alt="Harmoniestyling geïnspireerd door de natuur — materialen en kleurenpalet"
+              class="w-full h-auto rounded-tl-2xl rounded-br-2xl object-cover"
+            />
+          </div>
+
+          <div class="pt-1 flex flex-wrap gap-3 text-xs text-timber-900/80">
+            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-dune-200/80 border-l-2 border-moss-500">Diploma Interieurstylist (2018)</span>
+            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-dune-200/80 border-l-2 border-moss-500">Tablet-tekenen &amp; Lichtplannen</span>
+            <span class="px-3.5 py-1.5 rounded-tl-xl rounded-br-xl bg-dune-200/80 border-l-2 border-moss-500">Ook online advies met stalen per post</span>
           </div>
         </div>
       </div>
@@ -285,63 +416,85 @@
     <!-- ===================================================================== -->
     <section id="diensten" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14">
       <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
-          <h2 class="font-serif text-3xl sm:text-5xl text-plum-900">
+        <div class="relative flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+          <svg class="text-stalk-bg absolute -top-8 -left-6 w-36 sm:w-44 h-auto opacity-25" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 104 C 48 64, 96 42, 152 34" stroke="#6E7855" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M48 68 C 52 44, 72 32, 88 36 C 76 54, 62 64, 48 68 Z" fill="#98A47B"/>
+            <path d="M84 48 C 98 28, 122 22, 136 28 C 120 44, 100 50, 84 48 Z" fill="#B8936D"/>
+          </svg>
+          <h2 class="relative z-10 font-serif text-3xl sm:text-5xl text-timber-900">
             Ordenen op maat en interieuradvies
           </h2>
-          <p class="text-sm sm:text-base text-plum-900/70 max-w-md font-light">
+          <p class="text-sm sm:text-base text-timber-900/70 max-w-md font-light">
             Twee diensten onder één hoedje. Persoonlijke aandacht, jouw wensen en een oplossing passend binnen ieder budget staan centraal.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9">
           <!-- Card 1 -->
-          <div class="arch-card reveal group p-8 sm:p-9 bg-linen-50 flex flex-col justify-between">
+          <div class="arch-card reveal group p-8 sm:p-9 bg-dune-50 flex flex-col justify-between overflow-hidden">
+            <svg class="card-stalk absolute -top-2 -right-2 w-20 h-20 opacity-55" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M92 8 C 68 18, 54 42, 34 52" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M72 22 C 56 14, 42 18, 36 28 C 50 32, 62 30, 72 22 Z" fill="#98A47B"/>
+              <path d="M56 38 C 58 54, 48 68, 36 72 C 36 58, 44 46, 56 38 Z" fill="#B8936D"/>
+            </svg>
             <div>
-              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-plum-900 text-rosegold-300 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-moss-800 text-dune-100 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                   <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                   <polyline points="9 22 9 12 15 12 15 22"/>
                 </svg>
               </div>
-              <h3 class="font-serif text-2xl text-plum-900 mb-3">Styling &amp; Interieuradvies</h3>
-              <p class="text-sm sm:text-base text-plum-900/70 font-light leading-relaxed">
+              <h3 class="font-serif text-2xl text-timber-900 mb-3">Styling &amp; Interieuradvies</h3>
+              <p class="text-sm sm:text-base text-timber-900/70 font-light leading-relaxed">
                 Van 2D-realisatie en 3D-visualisaties tot moodboards, kleurenpaletten en lichtplannen. Ook op afstand via een online sessie met materiaal- en kleurstalen per post, en desgewenst contact met vakmensen.
               </p>
             </div>
-            <ul class="mt-6 pt-5 border-t border-rosegold-400/20 space-y-1.5 text-xs text-plum-900/75">
+            <ul class="mt-6 pt-5 border-t border-oak-400/20 space-y-1.5 text-xs text-timber-900/75">
               <li>• Styling van één of meerdere ruimtes</li>
               <li>• Kleuradvies, materiaalstalen &amp; meubeladvies</li>
               <li>• Contact met schilder, loodgieter, vloerenlegger of elektricien</li>
             </ul>
           </div>
 
-          <!-- Card 2 -->
-          <div class="arch-card reveal reveal-delay-1 group p-8 sm:p-9 bg-linen-50 flex flex-col justify-between">
+          <!-- Card 2: Double-Arc Olive Half-Wreath -->
+          <div class="arch-card reveal reveal-delay-1 group p-8 sm:p-9 bg-dune-50 flex flex-col justify-between overflow-hidden">
+            <svg class="card-stalk card-stalk-b absolute -bottom-3 -right-3 w-24 h-24 opacity-60" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M102 68 C 86 96, 46 106, 16 88" stroke="#6E7855" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M84 82 C 66 80, 52 90, 48 102 C 66 104, 78 96, 84 82 Z" fill="#98A47B"/>
+              <path d="M62 94 C 46 84, 30 88, 22 98 C 38 106, 52 102, 62 94 Z" fill="#B8936D"/>
+              <path d="M96 70 C 86 54, 72 50, 62 56 C 72 68, 84 74, 96 70 Z" fill="#6E7855" opacity="0.8"/>
+            </svg>
             <div>
-              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-plum-900 text-rosegold-300 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-moss-800 text-dune-100 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                   <rect x="3" y="4" width="18" height="6" rx="1"/>
                   <rect x="3" y="14" width="18" height="6" rx="1"/>
                   <path d="M9 7h6M9 17h6"/>
                 </svg>
               </div>
-              <h3 class="font-serif text-2xl text-plum-900 mb-3">Ordenen, Opruimen &amp; Organiseren</h3>
-              <p class="text-sm sm:text-base text-plum-900/70 font-light leading-relaxed">
+              <h3 class="font-serif text-2xl text-timber-900 mb-3">Ordenen, Opruimen &amp; Organiseren</h3>
+              <p class="text-sm sm:text-base text-timber-900/70 font-light leading-relaxed">
                 Een persoonlijke en praktische aanpak voor meer rust, structuur en balans. Gratis eerste kennismakingsgesprek thuis, projecten meestal binnen 2 à 3 dagen afgerond en na een maand nazorg of contact.
               </p>
             </div>
-            <ul class="mt-6 pt-5 border-t border-rosegold-400/20 space-y-1.5 text-xs text-plum-900/75">
+            <ul class="mt-6 pt-5 border-t border-oak-400/20 space-y-1.5 text-xs text-timber-900/75">
               <li>• Sorteren, opbergsystemen &amp; vrije looppaden</li>
               <li>• Begeleiding zonder oordeel, ook via Wmo &amp; woningbouw</li>
               <li>• Mogelijkheden voor container &amp; opbergmaterialen</li>
             </ul>
           </div>
 
-          <!-- Card 3 -->
-          <div class="arch-card reveal reveal-delay-2 group p-8 sm:p-9 bg-linen-50 flex flex-col justify-between">
+          <!-- Card 3: Cascading Willow / Eucalyptus Droop -->
+          <div class="arch-card reveal reveal-delay-2 group p-8 sm:p-9 bg-dune-50 flex flex-col justify-between overflow-hidden">
+            <svg class="card-stalk card-stalk-c absolute -top-2 -right-1 w-24 h-28 opacity-55" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M72 4 C 76 38, 60 66, 68 98 C 72 108, 60 116, 52 106" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="58" cy="34" rx="7" ry="12" transform="rotate(-24 58 34)" fill="#98A47B" opacity="0.85"/>
+              <ellipse cx="82" cy="52" rx="6" ry="11" transform="rotate(22 82 52)" fill="#B8936D" opacity="0.8"/>
+              <ellipse cx="56" cy="76" rx="6" ry="11" transform="rotate(-18 56 76)" fill="#6E7855" opacity="0.8"/>
+            </svg>
             <div>
-              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-plum-900 text-rosegold-300 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+              <div class="w-12 h-12 rounded-tl-2xl rounded-br-2xl bg-moss-800 text-dune-100 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                   <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
                   <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
@@ -350,12 +503,12 @@
                   <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
                 </svg>
               </div>
-              <h3 class="font-serif text-2xl text-plum-900 mb-3">Moodboards &amp; 2D/3D op de iPad</h3>
-              <p class="text-sm sm:text-base text-plum-900/70 font-light leading-relaxed">
-                Zo krijg je vooraf een helder beeld van de indeling, sfeer, kleuren, materialen en de uitstraling van jouw toekomstige interieur — van Warm Japandi tot Hotel-Chic.
+              <h3 class="font-serif text-2xl text-timber-900 mb-3">Moodboards &amp; 2D/3D op de iPad</h3>
+              <p class="text-sm sm:text-base text-timber-900/70 font-light leading-relaxed">
+                Zo krijg je vooraf een helder beeld van de indeling, sfeer, kleuren, materialen en de uitstraling van jouw toekomstige interieur — van Warm Japandi tot natuurlijke luxe.
               </p>
             </div>
-            <ul class="mt-6 pt-5 border-t border-rosegold-400/20 space-y-1.5 text-xs text-plum-900/75">
+            <ul class="mt-6 pt-5 border-t border-oak-400/20 space-y-1.5 text-xs text-timber-900/75">
               <li>• Bestaande situatie &amp; nieuwe indeling in 2D</li>
               <li>• Realistische 3D-afbeeldingen &amp; zichtlijnen</li>
               <li>• Artikelenlijst &amp; doordacht verlichtingsplan</li>
@@ -366,91 +519,178 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. AUTHENTIC PORTFOLIO GALLERY                                        -->
+    <!-- 6. AUTHENTIC PORTFOLIO GALLERY (Nathalie's Best Visuals)              -->
     <!-- ===================================================================== -->
-    <section id="portfolio" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14 bg-linen-200/50 border-t border-rosegold-400/20">
+    <section id="portfolio" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-14 bg-dune-200/55 border-t border-oak-400/20">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3 reveal">
-          <h2 class="font-serif text-3xl sm:text-5xl text-plum-900">
+        <div class="relative text-center max-w-2xl mx-auto mb-10 space-y-3 reveal">
+          <svg class="botanical-wreath-bg w-64 sm:w-80 h-auto opacity-20" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="140" cy="140" r="102" stroke="#6E7855" stroke-width="1.3" stroke-dasharray="5 7"/>
+            <path d="M52 104 C 66 64, 108 42, 152 44" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M228 176 C 214 216, 172 238, 128 236" stroke="#B8936D" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="86" cy="64" rx="7" ry="13" transform="rotate(42 86 64)" fill="#98A47B"/>
+            <ellipse cx="194" cy="216" rx="7" ry="13" transform="rotate(42 194 216)" fill="#B8936D"/>
+          </svg>
+          <svg class="text-stalk-bg absolute -top-8 left-1/2 -translate-x-1/2 w-48 h-auto opacity-20" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 74 C 68 38, 148 34, 204 18" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M68 48 C 76 26, 98 18, 114 24 C 100 40, 84 48, 68 48 Z" fill="#98A47B"/>
+            <path d="M126 32 C 138 14, 162 10, 176 18 C 160 32, 142 36, 126 32 Z" fill="#B8936D"/>
+          </svg>
+          <h2 class="relative z-10 font-serif text-3xl sm:text-5xl text-timber-900">
             Projecten van Harmoniestyling
           </h2>
-          <p class="text-sm sm:text-base text-plum-900/70 font-light">
+          <p class="text-sm sm:text-base text-timber-900/70 font-light">
             Een selectie uit uitgewerkte interieurplannen, iPad-moodboards en opruim- &amp; organiseertrajecten in Nederland.
           </p>
         </div>
 
         <!-- Category Filter Tabs -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
-          <button type="button" data-filter="all" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-plum-900 text-rosegold-200 shadow-sm">Alles</button>
-          <button type="button" data-filter="interieur" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-linen-50 text-plum-900/80 hover:bg-rosegold-200/40">Interieurplannen</button>
-          <button type="button" data-filter="moodboard" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-linen-50 text-plum-900/80 hover:bg-rosegold-200/40">Moodboards &amp; iPad</button>
-          <button type="button" data-filter="opruimen" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-linen-50 text-plum-900/80 hover:bg-rosegold-200/40">Opruimen &amp; Ordenen</button>
+          <button type="button" data-filter="all" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-moss-800 text-dune-50 shadow-sm">Alles</button>
+          <button type="button" data-filter="interieur" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-dune-50 text-timber-900/80 hover:bg-oak-200/60">Interieurplannen</button>
+          <button type="button" data-filter="moodboard" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-dune-50 text-timber-900/80 hover:bg-oak-200/60">Moodboards &amp; iPad</button>
+          <button type="button" data-filter="opruimen" class="filter-btn arch-btn px-5 py-2 text-xs sm:text-sm font-medium bg-dune-50 text-timber-900/80 hover:bg-oak-200/60">Opruimen &amp; Ordenen</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          <!-- Project 1 -->
+          <!-- Project 1: Woonkamer Modern Luxury -->
           <article
-            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
+            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
+            data-category="moodboard"
+            data-img="./images/1000096638-standard-cilx5l.png"
+            data-title="Woonkamer — Warm, Rustgevend &amp; Sfeervol"
+            data-full="Natuurlijke tinten, warme sfeer en zachte texturen: Dune wanden gecombineerd met bronskleurig Lustre behang (Graham &amp; Brown), walnoot hout, een taupe bank, Verona Choco verlichting en een goudpalm in elho pot."
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img src="./images/1000096638-standard-cilx5l.png" alt="Moodboard woonkamer Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-7 sm:p-8 flex items-center justify-between relative">
+              <svg class="card-stalk card-stalk-b absolute -bottom-2 right-16 w-16 h-16 opacity-50" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 78 C 36 62, 54 38, 76 18" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M36 58 C 32 42, 42 30, 54 28 C 52 44, 46 54, 36 58 Z" fill="#98A47B"/>
+                <circle cx="76" cy="18" r="3" fill="#B8936D"/>
+              </svg>
+              <div>
+                <h3 class="font-serif text-2xl text-timber-900">Woonkamer — Warm &amp; Sfeervol</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Dune, taupe, walnoot bruin, brons accenten &amp; natuurlijke planten.</p>
+              </div>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Keuken Warm & Modern -->
+          <article
+            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
+            data-category="moodboard"
+            data-img="./images/1000096657-standard-9l120m.png"
+            data-title="Keuken — Warm, Rustgevend &amp; Modern"
+            data-full="Samenhangend keukenplan met bruintaupe leem-matte fronten, Dune Essential Matt muurverf, een licht Calacatta Crema composiet werkblad, zwartbruine houten jaloezieën en warm licht."
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img src="./images/1000096657-standard-9l120m.png" alt="Moodboard keuken Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-7 sm:p-8 flex items-center justify-between relative">
+              <svg class="card-stalk card-stalk-c absolute -bottom-2 right-16 w-20 h-14 opacity-50" viewBox="0 0 110 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 56 C 42 58, 72 42, 98 16" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M44 50 C 48 34, 62 28, 74 32 C 64 44, 54 50, 44 50 Z" fill="#B8936D"/>
+                <path d="M72 34 C 76 20, 88 14, 98 16 C 90 28, 82 34, 72 34 Z" fill="#98A47B"/>
+              </svg>
+              <div>
+                <h3 class="font-serif text-2xl text-timber-900">Keuken — Rust &amp; Eenheid</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Bruintaupe fronten, Dune muurverf &amp; Calacatta Crema werkblad.</p>
+              </div>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Hal Warm & Rustgevend -->
+          <article
+            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
+            data-category="moodboard"
+            data-img="./images/1000096639-standard-takgno.png"
+            data-title="Hal — Warm, Rustgevend &amp; Sfeervol"
+            data-full="Een warme binnenkomer met Dune wandkleur, een PVC-vloer in warme houtlook, donkergrijze paneeldeuren, een zwarte glazen deur, Verona Choco plafondlamp en Perugia bronzen wandverlichting."
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img src="./images/1000096639-standard-takgno.png" alt="Moodboard hal Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-7 sm:p-8 flex items-center justify-between">
+              <div>
+                <h3 class="font-serif text-2xl text-timber-900">Hal — Natuurlijke Binnenkomer</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Dune, warme woodlook vloer, bronzen licht &amp; zwarte glazen deur.</p>
+              </div>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Slaapkamer Modern Luxury -->
+          <article
+            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
+            data-category="moodboard"
+            data-img="./images/1000096654-standard-ekq0oi.png"
+            data-title="Slaapkamer — Warm, Rustgevend &amp; Persoonlijk"
+            data-full="Modern Luxury met warme aardetinten: Dune Wall Paint gecombineerd met een taupe-bruine achterwand, Vinnywood 13 vloer, zwartbruine houten jaloezieën en donkergrijze accenten voor een rustgevende slaapkamer."
+          >
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img src="./images/1000096654-standard-ekq0oi.png" alt="Moodboard slaapkamer Modern Luxury" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="p-7 sm:p-8 flex items-center justify-between relative">
+              <svg class="card-stalk absolute -bottom-2 right-16 w-16 h-16 opacity-50" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M78 76 C 48 72, 26 52, 24 24 C 22 10, 38 6, 44 18" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+                <ellipse cx="44" cy="56" rx="6" ry="11" transform="rotate(-40 44 56)" fill="#98A47B"/>
+                <ellipse cx="26" cy="36" rx="5" ry="10" transform="rotate(-12 26 36)" fill="#B8936D"/>
+              </svg>
+              <div>
+                <h3 class="font-serif text-2xl text-timber-900">Slaapkamer — Rustgevend</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Dune, taupe bruin, Vinnywood vloer &amp; zachte sfeerverlichting.</p>
+              </div>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
+            </div>
+          </article>
+
+          <!-- Project 5: Begane Grond Licht & Natuurlijk -->
+          <article
+            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
             data-category="interieur"
-            data-img="./images/1000086068-standard-yy14es.jpg"
+            data-img="./images/untitled-90-1-high.png"
             data-title="Hotel-chic interieurplan voor de begane grond"
-            data-full="Compleet interieurplan voor de begane grond in een warme hotel-chic stijl. Gekozen is voor Arte-behang ‘Shadows’ in Emerald, een zachte basiskleur, antracietgrijze binnendeuren, zwarte kozijnen en een licht eiken PVC-vloer in visgraat. Uitgewerkt in een overzichtelijke 2D-plattegrond en realistische 3D-visualisaties."
+            data-full="Compleet interieurplan voor de begane grond in een warme, lichte stijl. Gekozen is voor Arte-behang ‘Shadows’ in Emerald, een zachte basiskleur, antracietgrijze binnendeuren en een licht eiken PVC-vloer in visgraat."
           >
             <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/1000086068-standard-yy14es.jpg" alt="Hotel-chic interieurplan voor de begane grond" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src="./images/untitled-90-1-high.png" alt="Hotel-chic interieurplan voor de begane grond" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div class="p-7 sm:p-8 flex items-center justify-between">
               <div>
-                <h3 class="font-serif text-2xl text-plum-900">Hotel-chic begane grond</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Arte ‘Shadows’ Emerald, licht eiken visgraat PVC &amp; 3D-visualisaties.</p>
+                <h3 class="font-serif text-2xl text-timber-900">Begane grond — Licht &amp; Visgraat</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Arte ‘Shadows’ Emerald, licht eiken visgraat PVC &amp; 3D-visualisatie.</p>
               </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
             </div>
           </article>
 
-          <!-- Project 2 -->
+          <!-- Project 6: 2D & Lichtplan Complete Woning -->
           <article
-            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
+            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
             data-category="interieur"
-            data-img="./images/img_3562-high.jpg"
-            data-title="Interieurplan complete woning — Natural Japandi"
-            data-full="Voor deze woning maakte ik een compleet interieurplan, van de 2D-indeling en het verlichtingsplan tot de 3D-visualisaties. De wens was een warm en rustig interieur in Natural Japandi-stijl, met balans tussen walnootaccenten, taupe behang, Sikkens Warm White en een geborstelde eiken vloer."
+            data-img="./images/image-high-wraxtr.png"
+            data-title="2D-Realisatie &amp; Verlichtingsplan Complete Woning"
+            data-full="De bestaande situatie en de nieuwe indeling overzichtelijk uitgewerkt in 2D met zichtlijnen, looproutes, meubelopstelling en een doordacht lichtplan voor iedere ruimte."
           >
             <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/img_3562-high.jpg" alt="2D realisatie en verlichtingsplan Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src="./images/image-high-wraxtr.png" alt="2D realisatie en verlichtingsplan Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div class="p-7 sm:p-8 flex items-center justify-between">
               <div>
-                <h3 class="font-serif text-2xl text-plum-900">Complete woning (Natural Japandi)</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Bestaande situatie en nieuwe indeling met lichtplan in 2D uitgewerkt.</p>
+                <h3 class="font-serif text-2xl text-timber-900">2D-Indeling &amp; Lichtplan</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Overzichtelijke 2D-plattegrond met verlichting en looproutes.</p>
               </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 7: Elke ruimte een eigen sfeer -->
           <article
-            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
-            data-category="interieur"
-            data-img="./images/1000089353-high.png"
-            data-title="Toiletrenovatie — Warm &amp; Industrieel Luxe"
-            data-full="Een gedateerde toiletruimte vernieuwd tot een warme en luxe ruimte. Warme zandtinten (Imola Ceramica Azuma Up), een donkere Jasper Oxido achterwand, geborsteld brons (JUNG LS990) en indirecte warm-witte ledverlichting achter de nis zorgen voor een stijlvolle hotelsfeer."
-          >
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/1000089353-high.png" alt="Moodboard en realisatie toiletrenovatie" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="p-7 sm:p-8 flex items-center justify-between">
-              <div>
-                <h3 class="font-serif text-2xl text-plum-900">Toiletrenovatie</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Zandtinten, Jasper Oxido, geborsteld brons &amp; indirecte ledverlichting.</p>
-              </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article
-            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
+            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
             data-category="interieur"
             data-img="./images/81327-high-w0jyap.jpg"
             data-title="Elke ruimte een eigen sfeer, één harmonieus geheel"
@@ -461,76 +701,16 @@
             </div>
             <div class="p-7 sm:p-8 flex items-center justify-between">
               <div>
-                <h3 class="font-serif text-2xl text-plum-900">Één harmonieus geheel</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Botanisch behang, wandpanelen &amp; lichtplan met behoud van eigen meubels.</p>
+                <h3 class="font-serif text-2xl text-timber-900">Één harmonieus geheel</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Botanisch bladerenbehang, wandpanelen &amp; behoud van eigen meubels.</p>
               </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
             </div>
           </article>
 
-          <!-- Project 5 -->
+          <!-- Project 8: Ordenen, Opruimen & Organiseren -->
           <article
-            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
-            data-category="interieur"
-            data-img="./images/chatgpt-image-12-sep-2026-12_00_04-standard.png"
-            data-title="Kleine ruimte, groot verhaal — Interieurplan Hal"
-            data-full="Luxe geometrisch behang van Arte Metric (80505) gecombineerd met warm licht greige zijwanden, het robuuste houten House Doctor ‘Lane’ bankje, minimalistische LOFT42 vloerkandelaars, zwarte jaloezieën en een bronzen plafondlamp."
-          >
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/chatgpt-image-12-sep-2026-12_00_04-standard.png" alt="Interieurplan hal met Arte Metric behang" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="p-7 sm:p-8 flex items-center justify-between">
-              <div>
-                <h3 class="font-serif text-2xl text-plum-900">Kleine ruimte, groot verhaal</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Arte Metric 80505, House Doctor ‘Lane’ bankje &amp; diepe aardetinten.</p>
-              </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
-            </div>
-          </article>
-
-          <!-- Project 6 -->
-          <article
-            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
-            data-category="moodboard"
-            data-img="./images/img_3695-high.jpg"
-            data-title="Moodboard: Warm &amp; Modern Thuis"
-            data-full="Compleet iPad-moodboard met kleurenpalet (Warm Wit, Zand Beige, Taupe, Terracotta, Walnoot en Zwart), materiaalkeuzes en sfeerverlichting. Zo ontstaat een tijdloos, natuurlijk en harmonieus thuis."
-          >
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/img_3695-high.jpg" alt="Moodboard Warm en Modern Thuis" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="p-7 sm:p-8 flex items-center justify-between">
-              <div>
-                <h3 class="font-serif text-2xl text-plum-900">Moodboard: Warm &amp; Modern</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Natuurlijke materialen, zachte tinten, warm licht &amp; tijdloze balans.</p>
-              </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
-            </div>
-          </article>
-
-          <!-- Project 7 -->
-          <article
-            class="project-card arch-card reveal cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
-            data-category="moodboard"
-            data-img="./images/1000096654-standard-ekq0oi.png"
-            data-title="Slaapkamer — Warm, Rustgevend &amp; Persoonlijk"
-            data-full="Modern Luxury met warme aardetinten: Dune Wall Paint gecombineerd met een taupe-bruine achterwand, Vinnywood 13 vloer, zwartbruine houten jaloezieën en donkergrijze accenten voor een rustgevende slaapkamer."
-          >
-            <div class="relative aspect-[16/10] overflow-hidden">
-              <img src="./images/1000096654-standard-ekq0oi.png" alt="Moodboard slaapkamer Modern Luxury" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="p-7 sm:p-8 flex items-center justify-between">
-              <div>
-                <h3 class="font-serif text-2xl text-plum-900">Slaapkamer Modern Luxury</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Dune, taupe bruin, walnoot &amp; zachte sfeerverlichting.</p>
-              </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
-            </div>
-          </article>
-
-          <!-- Project 8 -->
-          <article
-            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-linen-50 shadow-sm"
+            class="project-card arch-card reveal reveal-delay-1 cursor-pointer group overflow-hidden bg-dune-50 shadow-sm"
             data-category="opruimen"
             data-img="./images/1000086056-high.jpg"
             data-title="Ordenen, opruimen &amp; organiseren — Samen naar een frisse start"
@@ -539,12 +719,17 @@
             <div class="relative aspect-[16/10] overflow-hidden">
               <img src="./images/1000086056-high.jpg" alt="Ordenen, opruimen en organiseren Harmoniestyling" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
-            <div class="p-7 sm:p-8 flex items-center justify-between">
+            <div class="p-7 sm:p-8 flex items-center justify-between relative">
+              <svg class="card-stalk card-stalk-b absolute -bottom-2 right-16 w-18 h-16 opacity-55" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 68 C 36 42, 64 38, 88 18" stroke="#6E7855" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M38 48 C 44 30, 62 24, 74 30 C 62 44, 48 50, 38 48 Z" fill="#98A47B"/>
+                <circle cx="88" cy="18" r="3" fill="#6E7855"/>
+              </svg>
               <div>
-                <h3 class="font-serif text-2xl text-plum-900">Samen naar een frisse start</h3>
-                <p class="text-sm text-plum-900/65 font-light mt-1">Stap voor stap naar een leefbare, veilige en rustige woning (incl. Wmo).</p>
+                <h3 class="font-serif text-2xl text-timber-900">Samen naar een frisse start</h3>
+                <p class="text-sm text-timber-900/65 font-light mt-1">Stap voor stap naar een leefbare, veilige en rustige woning (incl. Wmo).</p>
               </div>
-              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-rosegold-400/40 flex items-center justify-center text-plum-900 group-hover:bg-plum-900 group-hover:text-rosegold-200 transition-colors shrink-0 ml-4">→</span>
+              <span class="w-10 h-10 rounded-tl-xl rounded-br-xl border border-oak-400/40 flex items-center justify-center text-timber-900 group-hover:bg-moss-800 group-hover:text-dune-50 transition-colors shrink-0 ml-4">→</span>
             </div>
           </article>
         </div>
@@ -552,69 +737,84 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 7. CONTACT & FOOTER SECTION                                           -->
+    <!-- 7. CONTACT & FOOTER SECTION (Warm Espresso Timber & Natural Moss)     -->
     <!-- ===================================================================== -->
-    <footer id="contact" class="relative bg-plum-900 text-rosegold-200 py-20 sm:py-24 px-5 sm:px-8 lg:px-14 overflow-hidden">
-      <div class="absolute inset-0 sunbeam-overlay opacity-40 pointer-events-none"></div>
+    <footer id="contact" class="relative bg-timber-900 text-dune-100 py-20 sm:py-24 px-5 sm:px-8 lg:px-14 overflow-hidden">
+      <div class="absolute inset-0 sunbeam-overlay opacity-50 pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-6 space-y-6 reveal">
-          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-rosegold-200 leading-tight">
+        <div class="lg:col-span-6 space-y-6 reveal relative">
+          <svg class="text-stalk-bg absolute -top-10 -left-8 w-44 h-auto opacity-25" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 114 C 54 68, 114 48, 182 32" stroke="#D6BEA0" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M58 76 C 64 48, 88 36, 106 42 C 92 64, 74 74, 58 76 Z" fill="#98A47B"/>
+            <path d="M112 50 C 128 28, 154 22, 170 30 C 152 48, 130 54, 112 50 Z" fill="#D6BEA0"/>
+          </svg>
+          <h2 class="relative z-10 font-serif text-3xl sm:text-5xl font-normal text-dune-50 leading-tight">
             Klaar voor een sfeervol en opgeruimd thuis?
           </h2>
-          <p class="text-sm sm:text-base text-rosegold-200/75 font-light max-w-xl leading-relaxed">
+          <p class="text-sm sm:text-base text-oak-200/85 font-light max-w-xl leading-relaxed">
             Neem vrijblijvend contact op voor een afspraak voor interieur-, kleur- en verlichtingsadvies of hulp bij opruimen, ordenen en organiseren.
           </p>
 
-          <div class="glass-plum arch-card p-6 sm:p-7 space-y-3 text-sm max-w-md">
-            <div class="flex items-center justify-between py-2 border-b border-rosegold-300/15">
-              <span class="text-rosegold-300/70">E-mail</span>
-              <a href="mailto:info@harmoniestyling.nl" class="text-rosegold-200 hover:text-white font-medium">info@harmoniestyling.nl</a>
+          <div class="glass-timber arch-card p-6 sm:p-7 space-y-3 text-sm max-w-md">
+            <div class="flex items-center justify-between py-2 border-b border-oak-300/20">
+              <span class="text-oak-300/80">E-mail</span>
+              <a href="mailto:info@harmoniestyling.nl" class="text-dune-50 hover:text-oak-300 font-medium">info@harmoniestyling.nl</a>
             </div>
-            <div class="flex items-center justify-between py-2 border-b border-rosegold-300/15">
-              <span class="text-rosegold-300/70">Telefoon</span>
-              <a href="tel:+31644435579" class="text-rosegold-200 hover:text-white font-medium">+31(0) 644435579</a>
+            <div class="flex items-center justify-between py-2 border-b border-oak-300/20">
+              <span class="text-oak-300/80">Telefoon</span>
+              <a href="tel:+31644435579" class="text-dune-50 hover:text-oak-300 font-medium">+31(0) 644435579</a>
             </div>
             <div class="flex items-center justify-between py-2">
-              <span class="text-rosegold-300/70">Plaats</span>
-              <span class="text-rosegold-200 font-medium">Koningsbosch, Nederland</span>
+              <span class="text-oak-300/80">Plaats</span>
+              <span class="text-dune-50 font-medium">Koningsbosch, Nederland</span>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-6 glass-plum arch-card reveal reveal-delay-1 p-7 sm:p-9">
+        <div class="lg:col-span-6 glass-timber arch-card reveal reveal-delay-1 p-7 sm:p-9 overflow-hidden">
+          <svg class="card-stalk absolute -top-2 -right-2 w-24 h-24 opacity-45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 8 C 68 18, 54 42, 34 52" stroke="#D6BEA0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M72 22 C 56 14, 42 18, 36 28 C 50 32, 62 30, 72 22 Z" fill="#98A47B"/>
+            <path d="M56 38 C 58 54, 48 68, 36 72 C 36 58, 44 46, 56 38 Z" fill="#D6BEA0"/>
+          </svg>
           <form id="contact-form" class="space-y-4">
             <div>
-              <label for="contact-name" class="block text-xs tracking-wider text-rosegold-300/80 mb-1.5">Naam *</label>
-              <input id="contact-name" type="text" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-plum-950/60 border border-rosegold-300/25 text-rosegold-200 placeholder-rosegold-300/40 focus:outline-none focus:border-rosegold-300 text-sm" placeholder="Jouw naam" />
+              <label for="contact-name" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Naam *</label>
+              <input id="contact-name" type="text" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="Jouw naam" />
             </div>
             <div>
-              <label for="contact-email" class="block text-xs tracking-wider text-rosegold-300/80 mb-1.5">E-mailadres *</label>
-              <input id="contact-email" type="email" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-plum-950/60 border border-rosegold-300/25 text-rosegold-200 placeholder-rosegold-300/40 focus:outline-none focus:border-rosegold-300 text-sm" placeholder="naam@voorbeeld.nl" />
+              <label for="contact-email" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">E-mailadres *</label>
+              <input id="contact-email" type="email" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="naam@voorbeeld.nl" />
             </div>
             <div>
-              <label for="contact-service" class="block text-xs tracking-wider text-rosegold-300/80 mb-1.5">Onderwerp</label>
-              <select id="contact-service" class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-plum-950/80 border border-rosegold-300/25 text-rosegold-200 focus:outline-none focus:border-rosegold-300 text-sm">
+              <label for="contact-service" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Onderwerp</label>
+              <select id="contact-service" class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/80 border border-oak-300/25 text-dune-50 focus:outline-none focus:border-oak-300 text-sm">
                 <option value="Styling &amp; Interieuradvies">Styling &amp; Interieuradvies</option>
                 <option value="Ordenen, Opruimen &amp; Organiseren">Ordenen, Opruimen &amp; Organiseren</option>
                 <option value="Moodboard / 2D-3D Plan">Moodboard / 2D-3D Plan</option>
               </select>
             </div>
             <div>
-              <label for="contact-message" class="block text-xs tracking-wider text-rosegold-300/80 mb-1.5">Bericht *</label>
-              <textarea id="contact-message" rows="3" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-plum-950/60 border border-rosegold-300/25 text-rosegold-200 placeholder-rosegold-300/40 focus:outline-none focus:border-rosegold-300 text-sm" placeholder="Vertel kort waar je hulp bij zoekt…"></textarea>
+              <label for="contact-message" class="block text-xs tracking-wider text-oak-300/85 mb-1.5">Bericht *</label>
+              <textarea id="contact-message" rows="3" required class="w-full px-4 py-3 rounded-tl-xl rounded-br-xl bg-timber-950/60 border border-oak-300/25 text-dune-50 placeholder-oak-300/45 focus:outline-none focus:border-oak-300 text-sm" placeholder="Vertel kort waar je hulp bij zoekt…"></textarea>
             </div>
-            <button type="submit" class="arch-btn w-full inline-flex items-center justify-center px-6 py-3.5 bg-gradient-to-r from-rosegold-300 to-rosegold-400 text-plum-950 font-medium text-sm hover:brightness-105 shadow-md">
-              Verstuur bericht naar Nathalie
+            <button type="submit" class="arch-btn w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-oak-300 to-oak-400 text-timber-950 font-medium text-sm hover:brightness-105 shadow-md">
+              <svg class="btn-sprig w-4 h-4 text-moss-800/85" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 22 C 10 16, 16 10, 22 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M10 16 C 9 10, 13 6, 17 6 C 17 11, 14 15, 10 16 Z" fill="currentColor" opacity="0.85"/>
+                <path d="M15 12 C 20 12, 23 15, 23 19 C 19 19, 16 16, 15 12 Z" fill="currentColor" opacity="0.7"/>
+              </svg>
+              <span>Verstuur bericht naar Nathalie</span>
             </button>
-            <p id="form-feedback" class="hidden text-xs text-rosegold-300 text-center pt-1">
+            <p id="form-feedback" class="hidden text-xs text-oak-300 text-center pt-1">
               Je e-mailprogramma wordt geopend om je bericht naar info@harmoniestyling.nl te versturen.
             </p>
           </form>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto relative z-10 mt-16 pt-8 border-t border-rosegold-300/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-rosegold-300/60">
+      <div class="max-w-7xl mx-auto relative z-10 mt-16 pt-8 border-t border-oak-300/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-oak-300/70">
         <p>© 2026 Harmoniestyling — Gemaakt voor jou • Koningsbosch, Nederland</p>
         <p>Interieurstyling &amp; opruimcoaching in Nederland</p>
       </div>
@@ -624,17 +824,17 @@
   <!-- ===================================================================== -->
   <!-- 8. PROJECT LIGHTBOX MODAL                                             -->
   <!-- ===================================================================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-plum-950/80 backdrop-blur-md opacity-0 invisible pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="arch-card relative max-w-4xl w-full overflow-hidden bg-linen-50 shadow-2xl">
-      <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-tl-xl rounded-br-xl bg-plum-900/90 text-rosegold-200 hover:bg-plum-800 flex items-center justify-center text-lg transition-colors" aria-label="Sluiten">
+  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-timber-950/80 backdrop-blur-md opacity-0 invisible pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="arch-card relative max-w-4xl w-full overflow-hidden bg-dune-50 shadow-2xl">
+      <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-tl-xl rounded-br-xl bg-timber-900/90 text-dune-100 hover:bg-moss-800 flex items-center justify-center text-lg transition-colors" aria-label="Sluiten">
         ×
       </button>
-      <div class="max-h-[62vh] overflow-hidden bg-linen-200">
+      <div class="max-h-[62vh] overflow-hidden bg-dune-200">
         <img id="modal-img" src="" alt="" class="w-full h-full max-h-[62vh] object-contain mx-auto" />
       </div>
       <div class="p-6 sm:p-8 space-y-2">
-        <h4 id="modal-title" class="font-serif text-2xl sm:text-3xl text-plum-900"></h4>
-        <p id="modal-desc" class="text-sm sm:text-base text-plum-900/75 font-light leading-relaxed"></p>
+        <h4 id="modal-title" class="font-serif text-2xl sm:text-3xl text-timber-900"></h4>
+        <p id="modal-desc" class="text-sm sm:text-base text-timber-900/75 font-light leading-relaxed"></p>
       </div>
     </div>
   </div>

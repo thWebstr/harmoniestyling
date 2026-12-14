@@ -1,28 +1,38 @@
 :root {
-  --plum-deep: #2B1222;
-  --plum-dark: #1D0B17;
-  --plum-mid: #3D1A30;
-  --rosegold-pale: #F4DFD0;
-  --rosegold-light: #E5B99B;
-  --rosegold-mid: #D4A387;
-  --rosegold-deep: #B88367;
-  --linen-bg: #F9F6F2;
-  --linen-soft: #FCFBF9;
+  --timber-dark: #2D2621;
+  --timber-deep: #3E3232;
+  --timber-mid: #5A4949;
+  --moss-deep: #3F4B34;
+  --olive-mid: #6E7855;
+  --oak-warm: #B8936D;
+  --oak-light: #D6BEA0;
+  --dune-pale: #F7F3ED;
+  --dune-soft: #FCFBF8;
+  --tarwe-sand: #EAE1D5;
 }
 
+html,
 body {
-  background-color: var(--linen-bg);
-  color: var(--plum-deep);
+  background-color: var(--dune-pale);
+  color: var(--timber-deep);
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
-/* Scroll-Responsive & Slide-Direction Header */
+main,
+section,
+footer {
+  overflow-x: clip;
+}
+
+/* Scroll-Responsive & Slide-Direction Header (Warm Timber & Olive-Sand) */
 .site-header {
-  background: rgba(29, 11, 23, 0.48);
+  background: rgba(45, 38, 33, 0.52);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(229, 185, 155, 0.14);
+  border-bottom: 1px solid rgba(214, 190, 160, 0.18);
   transform: translateY(0);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
               background-color 0.75s ease,
@@ -31,11 +41,11 @@ body {
 }
 
 .site-header.is-scrolled {
-  background: rgba(29, 11, 23, 0.94);
+  background: rgba(45, 38, 33, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(229, 185, 155, 0.28);
-  box-shadow: 0 10px 30px -10px rgba(29, 11, 23, 0.45);
+  border-bottom: 1px solid rgba(214, 190, 160, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(45, 38, 33, 0.4);
 }
 
 .site-header.header-preload {
@@ -72,7 +82,7 @@ body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: rgba(229, 185, 155, 0.85);
+  background: rgba(214, 190, 160, 0.9);
   transform-origin: top;
   transform: scaleY(0);
   transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
@@ -108,7 +118,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: radial-gradient(circle at 18% 15%, rgba(61, 26, 48, 0.98) 0%, rgba(29, 11, 23, 0.99) 70%);
+  background: radial-gradient(circle at 18% 15%, rgba(63, 75, 52, 0.97) 0%, rgba(45, 38, 33, 0.99) 72%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   transform: translateY(-100%);
@@ -163,14 +173,14 @@ body {
   transition: opacity 2.2s ease-in-out;
 }
 
-/* Sunbeam diagonal glow layers */
+/* Warm Sunbeam Glow */
 .sunbeam-overlay {
   background: linear-gradient(
     132deg,
-    rgba(229, 185, 155, 0.2) 0%,
-    rgba(229, 185, 155, 0.06) 32%,
-    rgba(43, 18, 34, 0) 62%,
-    rgba(212, 163, 135, 0.12) 100%
+    rgba(214, 190, 160, 0.2) 0%,
+    rgba(110, 120, 85, 0.08) 38%,
+    rgba(45, 38, 33, 0) 68%,
+    rgba(184, 147, 109, 0.14) 100%
   );
 }
 
@@ -184,20 +194,11 @@ body {
   }
 }
 
-@keyframes ambientBreathe {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
 .arch-card {
   position: relative;
   border-radius: 2.25rem 0.35rem 2.25rem 0.35rem;
-  border: 1px solid rgba(212, 163, 135, 0.28);
-  border-left: 3px solid rgba(212, 163, 135, 0.72);
+  border: 1px solid rgba(184, 147, 109, 0.28);
+  border-left: 3px solid rgba(110, 120, 85, 0.72);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.9s ease,
               border-color 0.85s ease;
@@ -205,10 +206,10 @@ body {
 
 .arch-card:hover {
   transform: translateY(-9px) scale(1.012);
-  border-color: rgba(229, 185, 155, 0.72);
-  border-left-color: #E5B99B;
-  box-shadow: 0 28px 56px -16px rgba(43, 18, 34, 0.2),
-              0 0 28px -8px rgba(229, 185, 155, 0.38);
+  border-color: rgba(184, 147, 109, 0.65);
+  border-left-color: #6E7855;
+  box-shadow: 0 28px 56px -16px rgba(45, 38, 33, 0.16),
+              0 0 28px -8px rgba(184, 147, 109, 0.32);
   animation: floatHover 4.2s ease-in-out infinite 0.75s;
 }
 
@@ -229,7 +230,7 @@ body {
 
 .arch-card:hover .w-12.h-12 {
   transform: translateY(-4px) rotate(-4deg) scale(1.08);
-  box-shadow: 0 12px 24px -8px rgba(43, 18, 34, 0.35);
+  box-shadow: 0 12px 24px -8px rgba(63, 75, 52, 0.35);
 }
 
 .project-card span.w-10.h-10 {
@@ -246,7 +247,7 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: 1.15rem 0.25rem 1.15rem 0.25rem;
-  border: 1px solid rgba(229, 185, 155, 0.5);
+  border: 1px solid rgba(184, 147, 109, 0.5);
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.7s ease,
               border-color 0.65s ease,
@@ -261,7 +262,7 @@ body {
   left: -120%;
   width: 55%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(244, 223, 208, 0.36), transparent);
+  background: linear-gradient(90deg, transparent, rgba(247, 243, 237, 0.38), transparent);
   transform: skewX(-20deg);
   transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -272,8 +273,8 @@ body {
 
 .arch-btn:hover {
   transform: translateY(-3px) scale(1.02);
-  border-color: rgba(244, 223, 208, 0.9);
-  box-shadow: 0 14px 30px -8px rgba(229, 185, 155, 0.42);
+  border-color: rgba(214, 190, 160, 0.9);
+  box-shadow: 0 14px 30px -8px rgba(184, 147, 109, 0.38);
 }
 
 .arch-btn:active {
@@ -302,7 +303,7 @@ body {
   right: 0;
   bottom: -4px;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, #E5B99B, transparent);
+  background: linear-gradient(90deg, transparent, #D6BEA0, transparent);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -322,10 +323,10 @@ body {
 
 .site-header a[aria-label="Harmoniestyling Home"]:hover {
   transform: translateY(-2px) scale(1.03);
-  filter: drop-shadow(0 6px 16px rgba(229, 185, 155, 0.25));
+  filter: drop-shadow(0 6px 16px rgba(214, 190, 160, 0.25));
 }
 
-/* Credential Pills & Footer Contact Rows Floaty Hover */
+/* Credential Pills & Footer Inputs Floaty Hover */
 #visie span.border-l-2 {
   display: inline-block;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -335,8 +336,8 @@ body {
 
 #visie span.border-l-2:hover {
   transform: translateY(-4px) scale(1.02);
-  background-color: #F4DFD0;
-  box-shadow: 0 10px 22px -8px rgba(43, 18, 34, 0.14);
+  background-color: #EAE1D5;
+  box-shadow: 0 10px 22px -8px rgba(45, 38, 33, 0.14);
 }
 
 #contact input,
@@ -351,10 +352,9 @@ body {
 #contact select:focus,
 #contact textarea:focus {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(229, 185, 155, 0.25);
+  box-shadow: 0 10px 24px -10px rgba(214, 190, 160, 0.25);
 }
 
-/* Subtle Ambient Float on Mobile Menu Items */
 .mobile-fullscreen-menu.is-open .mobile-nav-link:hover {
   transform: translateY(-3px) scale(1.03);
 }
@@ -385,11 +385,11 @@ body {
   }
 }
 
-/* Slower Ripple light wave on click */
+/* Slower Sunlit Ripple Wave on Click */
 @keyframes lightRipple {
   0% {
     transform: translate(-50%, -50%) scale(0.1);
-    opacity: 0.55;
+    opacity: 0.52;
   }
   100% {
     transform: translate(-50%, -50%) scale(3.4);
@@ -405,23 +405,23 @@ body {
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(244, 223, 208, 0.48) 0%,
-    rgba(229, 185, 155, 0.16) 45%,
-    rgba(229, 185, 155, 0) 72%
+    rgba(247, 243, 237, 0.45) 0%,
+    rgba(184, 147, 109, 0.18) 45%,
+    rgba(110, 120, 85, 0) 72%
   );
   z-index: 35;
   animation: lightRipple 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.glass-plum {
-  background: rgba(43, 18, 34, 0.84);
+.glass-timber {
+  background: rgba(62, 50, 50, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Metallic Rose-Gold Gradient Text */
-.text-rosegold-gradient {
-  background: linear-gradient(135deg, #F4DFD0 0%, #E5B99B 48%, #C48E70 100%);
+/* Warm Oak-Gold Gradient Text */
+.text-oak-gradient {
+  background: linear-gradient(135deg, #F7F3ED 0%, #D6BEA0 48%, #9A744F 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -443,13 +443,187 @@ body {
 }
 
 /* ===================================================================
+ * ANIMATED & INTERACTIVE CURLY LEAF STALKS & WREATHS
+ * =================================================================== */
+@keyframes wreathBreath {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(10deg) scale(1.06);
+  }
+}
+
+@keyframes stalkSway {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-5px);
+  }
+}
+
+@keyframes stalkDanceA {
+  0%, 100% {
+    transform: rotate(0deg) translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: rotate(-7deg) translate(-3px, 2px) scale(1.04);
+  }
+  66% {
+    transform: rotate(4deg) translate(2px, -3px) scale(0.98);
+  }
+}
+
+@keyframes stalkDanceB {
+  0%, 100% {
+    transform: rotate(2deg) translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: rotate(-8deg) translate(-4px, 4px) scale(1.05);
+  }
+}
+
+@keyframes stalkDanceC {
+  0%, 100% {
+    transform: rotate(-2deg) translateY(0px);
+  }
+  45% {
+    transform: rotate(7deg) translateY(4px);
+  }
+  75% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+}
+
+@keyframes sprigDance {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-2px);
+  }
+}
+
+.botanical-wreath-bg {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: wreathBreath 13s ease-in-out infinite;
+}
+
+.text-stalk-bg {
+  pointer-events: none;
+  transform-origin: bottom left;
+  animation: stalkSway 7.5s ease-in-out infinite;
+}
+
+.card-stalk {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: top right;
+  animation: stalkDanceA 7.2s ease-in-out infinite;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.card-stalk-b {
+  transform-origin: bottom right;
+  animation: stalkDanceB 8.4s ease-in-out infinite;
+}
+
+.card-stalk-c {
+  transform-origin: top left;
+  animation: stalkDanceC 6.8s ease-in-out infinite;
+}
+
+.arch-card:hover .card-stalk,
+.card-stalk:hover {
+  animation-play-state: paused;
+  transform: rotate(-12deg) scale(1.14) translate(-3px, 3px);
+  opacity: 1 !important;
+}
+
+.btn-sprig {
+  pointer-events: none;
+  transform-origin: bottom right;
+  animation: sprigDance 5.2s ease-in-out infinite;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-btn:hover .btn-sprig {
+  animation-play-state: paused;
+  transform: rotate(-18deg) translateY(-3px) scale(1.18);
+}
+
+@keyframes wreathRotateSlow {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.wreath-spin-slow {
+  pointer-events: none;
+  animation: wreathRotateSlow 38s linear infinite;
+}
+
+@keyframes topWreathFloat {
+  0%, 100% {
+    transform: translateX(-50%) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) rotate(4deg) scale(1.04);
+  }
+}
+
+.top-hero-wreath {
+  pointer-events: none;
+  animation: topWreathFloat 15s ease-in-out infinite;
+}
+
+.box-wreath-around {
+  pointer-events: none;
+  animation: wreathRotateSlow 44s linear infinite;
+}
+
+.card-wreath {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center;
+  animation: stalkDanceB 9.5s ease-in-out infinite;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.arch-card:hover .card-wreath,
+.card-wreath:hover {
+  animation-play-state: paused;
+  transform: rotate(16deg) scale(1.12);
+  opacity: 1 !important;
+}
+
+.side-stalk {
+  transition: filter 0.7s ease;
+}
+
+.side-stalk:hover {
+  filter: brightness(1.12) drop-shadow(0 8px 18px rgba(110, 120, 85, 0.25));
+}
+
+/* ===================================================================
  * RESPONSIVE MEDIA QUERIES FOR ALL DEVICE WIDTHS
  * =================================================================== */
 
 /* Mobile Viewport Layout Reduction (-15% scale for 360px–639px devices like Tecno Pop 7 Pro) */
 @media (max-width: 639px) {
   html {
-    font-size: 13.6px; /* 85% of 16px: reduces all rem-based layout, spacing, and typography by 15% */
+    font-size: 13.6px;
   }
 
   body {
@@ -461,7 +635,7 @@ body {
   }
 }
 
-/* Extra-Small Phones (< 480px, e.g. Tecno Pop 7 Pro 360px CSS width) */
+/* Extra-Small Phones (< 480px) */
 @media (max-width: 479px) {
   .site-header .header-inner {
     min-height: 4.75rem;
