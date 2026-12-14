@@ -233,6 +233,10 @@
   const branchMR = document.getElementById('branch-mr');
   const branchBL = document.getElementById('branch-bl');
   const branchBR = document.getElementById('branch-br');
+  const wreathSideTL = document.getElementById('wreath-side-tl');
+  const wreathSideTR = document.getElementById('wreath-side-tr');
+  const wreathSideML = document.getElementById('wreath-side-ml');
+  const wreathSideMR = document.getElementById('wreath-side-mr');
 
   let width = canvas ? (canvas.width = window.innerWidth) : window.innerWidth;
   let height = canvas ? (canvas.height = window.innerHeight) : window.innerHeight;
@@ -265,7 +269,11 @@
     ml: { angle: 0, vel: 0 },
     mr: { angle: 0, vel: 0 },
     bl: { angle: 0, vel: 0 },
-    br: { angle: 0, vel: 0 }
+    br: { angle: 0, vel: 0 },
+    wtl: { angle: 0, vel: 0 },
+    wtr: { angle: 0, vel: 0 },
+    wml: { angle: 0, vel: 0 },
+    wmr: { angle: 0, vel: 0 }
   };
   const leaves = [];
   const MAX_LEAVES = 42;
@@ -343,7 +351,11 @@
     { el: branchML, key: 'ml', dir: 1 },
     { el: branchMR, key: 'mr', dir: -1 },
     { el: branchBL, key: 'bl', dir: 1 },
-    { el: branchBR, key: 'br', dir: -1 }
+    { el: branchBR, key: 'br', dir: -1 },
+    { el: wreathSideTL, key: 'wtl', dir: 1 },
+    { el: wreathSideTR, key: 'wtr', dir: -1 },
+    { el: wreathSideML, key: 'wml', dir: 1 },
+    { el: wreathSideMR, key: 'wmr', dir: -1 }
   ].forEach(({ el, key, dir }) => {
     if (!el) return;
     el.addEventListener('click', (e) => {
@@ -522,6 +534,21 @@
       branchState.br.angle += branchState.br.vel;
       branchBR.style.transform = `translate3d(${shiftX_BR}px, ${shiftY_BR}px, 0) rotate(${branchState.br.angle.toFixed(2)}deg)`;
     }
+
+    [
+      { el: wreathSideTL, key: 'wtl', speed: 0.7, amp: 5.5, phase: 0.3 },
+      { el: wreathSideTR, key: 'wtr', speed: 0.65, amp: 5.5, phase: 1.7 },
+      { el: wreathSideML, key: 'wml', speed: 0.8, amp: 6.0, phase: 2.5 },
+      { el: wreathSideMR, key: 'wmr', speed: 0.75, amp: 6.0, phase: 3.9 }
+    ].forEach(({ el, key, speed, amp, phase }) => {
+      if (!el) return;
+      const target = Math.sin(t * speed + phase) * amp;
+      branchState[key].vel += (target - branchState[key].angle) * 0.03;
+      branchState[key].vel *= 0.89;
+      branchState[key].angle += branchState[key].vel;
+      const bob = Math.cos(t * speed + phase) * 4;
+      el.style.transform = `translateY(${bob.toFixed(1)}px) rotate(${branchState[key].angle.toFixed(2)}deg)`;
+    });
 
     requestAnimationFrame(animate);
   }
